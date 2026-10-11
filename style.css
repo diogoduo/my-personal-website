@@ -39,6 +39,10 @@ html {
     /* O header fixo tem 75px: sem isso o título da seção
        fica escondido atrás dele ao clicar no menu */
     scroll-padding-top: 95px;
+
+    /* Fica com o overflow da página, para o body poder
+       cortar o que vaza pelos lados (ver body) */
+    overflow-x: hidden;
 }
 
 
@@ -100,7 +104,12 @@ body {
 
     line-height: 1.6;
 
-    overflow-x: hidden;
+    /* Corta o que passa da largura da tela (o brilho do topo
+       pulsa e vaza para os lados). Só o overflow-x: hidden não
+       bastava: no Chrome do celular a página ficava mais larga
+       que a tela e o header fixo esticava junto, empurrando o
+       botão do menu para a direita. */
+    overflow-x: clip;
 
 }
 
@@ -583,12 +592,32 @@ body::before {
 
 .hero h2 {
 
-    font-size: 28px;
+    /* Diminui no celular para a frase mais longa caber numa linha */
+    font-size: clamp(18px, 6vw, 28px);
 
     color:
         #b6c7dc;
 
     font-weight: 400;
+
+    /* O script.js põe todas as frases, invisíveis, na mesma
+       célula do texto digitado: a altura é sempre a da maior
+       delas, então a página não pula quando o texto muda */
+    display: grid;
+
+}
+
+
+.hero h2 > * {
+
+    grid-area: 1 / 1;
+
+}
+
+
+.typing-ghost {
+
+    visibility: hidden;
 
 }
 
@@ -708,7 +737,7 @@ body::before {
 }
 
 
-/* Atalhos para os dois projetos principais */
+/* Atalhos para os projetos em destaque */
 .hero-featured {
 
     display: flex;
@@ -1707,7 +1736,41 @@ button.button {
 }
 
 
-.featured:hover .media-web .phone {
+/* Painel do chat (Heaven Games) no lugar do celular */
+.media-web .chat-window {
+
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+
+    width: 30%;
+
+    /* Cobre os cantos arredondados do painel no print */
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(72, 137, 210, 0.25);
+
+    transition:
+        transform 0.4s ease;
+
+}
+
+
+.chat-window img {
+
+    width: 100%;
+    height: auto;
+
+}
+
+
+.featured:hover .media-web .phone,
+.featured:hover .media-web .chat-window {
 
     transform: translateY(-8px);
 
@@ -2242,6 +2305,13 @@ button.button {
         border-width: 3px;
 
         border-radius: 16px;
+
+    }
+
+
+    .media-web .chat-window {
+
+        border-radius: 8px;
 
     }
 

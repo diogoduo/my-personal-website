@@ -33,6 +33,17 @@ if (typingElement) {
 
     } else {
 
+        // Cópias invisíveis de cada frase atrás do texto: reservam
+        // a altura da maior (ver .hero h2 no CSS), senão a página
+        // pulava no celular quando a frase quebrava de linha
+        typingElement.closest("h2").append(...phrases.map((phrase) => {
+            const ghost = document.createElement("span");
+            ghost.className = "typing-ghost";
+            ghost.setAttribute("aria-hidden", "true");
+            ghost.textContent = `${phrase} |`;
+            return ghost;
+        }));
+
         let phraseIndex = 0;
         let characterIndex = 0;
         let deleting = false;

@@ -9,7 +9,7 @@
 
     <meta name="description"
           content="Diogo Duo — desenvolvedor formado em Análise e Desenvolvimento de Sistemas.
-                   Projetos web e mobile com React, Node.js, React Native, PHP, PostgreSQL e Supabase.">
+                   Projetos web e mobile com React, Node.js, React Native, .NET, PHP, PostgreSQL e Supabase.">
 
     <meta name="theme-color" content="#020817">
 
@@ -17,7 +17,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Diogo Duo | Desenvolvedor de Software">
     <meta property="og:description"
-          content="Portfólio de Diogo Duo: Reserva de Salas FMUSP (web), FitVibe (app de treino e dieta) e Proware (loja de PCs).">
+          content="Portfólio de Diogo Duo: Reserva de Salas FMUSP (web), FitVibe (app de treino e dieta), Proware (loja de PCs) e Heaven Games (loja de jogos com suporte por IA).">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:url" content="https://diogoduo.github.io/my-personal-website/">
     <meta property="og:image" content="https://diogoduo.github.io/my-personal-website/assets/foto-diogo.jpg">
@@ -115,8 +115,10 @@
                 </h1>
 
                 <h2>
-                    <span id="typing">Desenvolvedor de Software</span>
-                    <span class="cursor" aria-hidden="true">|</span>
+                    <span>
+                        <span id="typing">Desenvolvedor de Software</span>
+                        <span class="cursor" aria-hidden="true">|</span>
+                    </span>
                 </h2>
 
                 <p class="hero-description">
@@ -148,6 +150,8 @@
                     <a href="#fitvibe">FitVibe</a>
 
                     <a href="#proware">Proware</a>
+
+                    <a href="#heaven-games">Heaven Games</a>
 
                 </div>
 
@@ -608,6 +612,117 @@
 
                 </article>
 
+
+                <!-- DESTAQUE 4: HEAVEN GAMES -->
+
+                <article class="featured featured-reverse reveal" id="heaven-games">
+
+                    <div class="featured-info">
+
+                        <p class="featured-kicker">
+                            Web · Full stack com IA
+                        </p>
+
+                        <h3>Heaven Games</h3>
+
+                        <p class="featured-description">
+                            Loja de jogos fictícia com uma central de suporte
+                            completa: a IAjudinha, um chat com IA (Google
+                            Gemini) que conhece o catálogo e abre chamados
+                            durante a conversa, uma área para o cliente
+                            acompanhar os chamados e um painel para a equipe
+                            responder e resolver cada caso.
+                        </p>
+
+                        <p class="featured-note">
+                            Começou como o PIM IV, projeto da graduação em ADS,
+                            e depois foi refatorado para o portfólio: API
+                            protegida com JWT, banco com migrations e ambiente
+                            completo em Docker.
+                        </p>
+
+                        <ul class="featured-highlights">
+                            <li>
+                                Chat que responde em cerca de 1 segundo com os
+                                jogos e preços reais do catálogo e abre
+                                chamados no meio da conversa
+                            </li>
+                            <li>
+                                Painel da equipe com fila priorizada,
+                                indicadores por status e histórico de mensagens
+                                de cada chamado
+                            </li>
+                            <li>
+                                Perfis no token JWT: cada cliente só vê os
+                                próprios chamados, e as senhas ficam guardadas
+                                com BCrypt
+                            </li>
+                            <li>
+                                Chave da IA só no servidor e limite de
+                                requisições por IP no login e no chat
+                            </li>
+                        </ul>
+
+                        <div class="tags">
+                            <span>C#</span>
+                            <span>ASP.NET Core</span>
+                            <span>Entity Framework</span>
+                            <span>SQL Server</span>
+                            <span>JavaScript</span>
+                            <span>Gemini API</span>
+                            <span>Docker</span>
+                        </div>
+
+                        <div class="featured-actions">
+
+                            <a href="https://github.com/diogoduo/Heaven-Games"
+                               class="button primary"
+                               target="_blank" rel="noopener">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+                                Ver repositório no GitHub
+                                <span aria-hidden="true">↗</span>
+                            </a>
+
+                            <button type="button"
+                                    class="button secondary button-compact"
+                                    data-gallery="galeria-heaven">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-images"></use></svg>
+                                Imagens
+                                <span class="button-count">3</span>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="featured-media media-web">
+
+                        <div class="browser" data-gallery="galeria-heaven" data-gallery-start="0">
+
+                            <div class="window-bar" aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <img src="assets/projetos/heaven-games/inicio.jpg"
+                                 width="1280" height="800"
+                                 loading="lazy" decoding="async"
+                                 alt="Página inicial da Heaven Games: “Onde a diversidade cria mundos épicos”, com capas de jogos e uma prévia da conversa com a IAjudinha">
+
+                        </div>
+
+                        <div class="chat-window" data-gallery="galeria-heaven" data-gallery-start="1">
+                            <img src="assets/projetos/heaven-games/card-chat.jpg"
+                                 width="403" height="611"
+                                 loading="lazy" decoding="async"
+                                 alt="Conversa com a IAjudinha: o cliente pergunta quais jogos de terror a loja tem e qual deles dá para jogar com amigos">
+                        </div>
+
+                    </div>
+
+                </article>
+
             </div>
 
 
@@ -734,10 +849,10 @@
                         C#
                     </div>
 
-                    <h3>C# e C++</h3>
+                    <h3>C# e .NET</h3>
 
                     <p>
-                        Base da graduação em ADS
+                        APIs com ASP.NET Core e Entity Framework
                     </p>
 
                 </div>
@@ -1077,6 +1192,15 @@
              data-title="Catálogo e preços" alt="Desconto, destaque e venda de cada PC pronto; o preço acompanha a soma das peças.">
         <img src="assets/projetos/proware/antes.jpg" data-thumb="assets/projetos/proware/thumbs/antes.jpg" width="1440" height="1000"
              data-title="Versão original" alt="O site estático do ensino médio que deu origem ao projeto.">
+    </template>
+
+    <template id="galeria-heaven" data-title="Heaven Games">
+        <img src="assets/projetos/heaven-games/inicio.jpg" data-thumb="assets/projetos/heaven-games/thumbs/inicio.jpg" width="1280" height="800"
+             data-title="Página inicial" alt="Vitrine com os destaques do catálogo e uma prévia da conversa com a IAjudinha.">
+        <img src="assets/projetos/heaven-games/chat.jpg" data-thumb="assets/projetos/heaven-games/thumbs/chat.jpg" width="1280" height="800"
+             data-title="IAjudinha" alt="O chat responde com os jogos e preços do catálogo e lembra do que foi dito antes na conversa.">
+        <img src="assets/projetos/heaven-games/painel.jpg" data-thumb="assets/projetos/heaven-games/thumbs/painel.jpg" width="1280" height="800"
+             data-title="Painel de atendimento" alt="Indicadores por status, busca e a fila de chamados com o responsável por cada um.">
     </template>
 
 
