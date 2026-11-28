@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* Base comum a todas as demos. Cada demo define as próprias cores
+   em variáveis CSS no elemento raiz dela (ver theme em cada pasta). */
+
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Dentro de @layer base: assim as classes do Tailwind (max-w-none etc.)
+   continuam ganhando destas regras gerais */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1c1c1c;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Foco visível em tudo que é clicável */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus, #2563eb);
+    outline-offset: 2px;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* Números alinhados em tabelas e preços */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rolagem horizontal sem barra (abas de categorias no celular) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes demo-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes demo-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes demo-slide-left {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes demo-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* @utility para aceitar variantes do Tailwind (ex.: sm:anim-pop) */
+@utility anim-pop {
+  animation: demo-pop 0.22s ease-out;
+}
+
+@utility anim-fade {
+  animation: demo-fade 0.2s ease-out;
+}
+
+@utility anim-slide-left {
+  animation: demo-slide-left 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@utility anim-slide-up {
+  animation: demo-slide-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

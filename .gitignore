@@ -1,0 +1,3 @@
+# Dependências das demos (o build fica em demos/ e esse sim vai para o git)
+demos-src/node_modules/
+demos-src/*.tsbuildinfo

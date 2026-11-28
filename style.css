@@ -85,6 +85,21 @@ svg {
     left: 0;
 }
 
+
+/* Texto só para leitor de tela (ex.: "abre em nova aba") */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
 body {
 
     font-family:
@@ -757,7 +772,9 @@ body::before {
 }
 
 
-.hero-featured a {
+/* .chip (filtros e versões dos Protótipos) usa o mesmo visual */
+.hero-featured a,
+.chip {
 
     padding: 6px 13px;
 
@@ -777,7 +794,8 @@ body::before {
 }
 
 
-.hero-featured a:hover {
+.hero-featured a:hover,
+.chip:hover {
 
     border-color:
         rgba(56, 167, 255, 0.6);
@@ -941,6 +959,69 @@ body::before {
 
     transform:
         translateY(0);
+
+}
+
+
+/* =========================
+   GSAP
+   O script.js põe .has-gsap no <html> quando o GSAP carregou.
+   Aí quem anima entrada, filtro e tilt é ele: as transições
+   de CSS dessas propriedades saem para não brigar com ele.
+========================= */
+
+.has-gsap .reveal {
+
+    transition: none;
+
+}
+
+
+.has-gsap .featured.reveal {
+
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s;
+
+}
+
+
+.has-gsap .skill-card {
+
+    transition:
+        border-color 0.25s,
+        box-shadow 0.25s;
+
+}
+
+
+.has-gsap .skill-card:hover {
+
+    transform: none;
+
+}
+
+
+/* O título do hero espera o GSAP para entrar palavra por palavra.
+   Se nada acontecer em 3 s (script falhou), ele aparece sozinho. */
+@media (prefers-reduced-motion: no-preference) {
+
+    .js .hero h1 {
+
+        opacity: 0;
+
+        animation: heroTitleSafety 0.01s 3s forwards;
+
+    }
+
+}
+
+
+@keyframes heroTitleSafety {
+
+    to {
+        opacity: 1;
+    }
 
 }
 
@@ -1877,32 +1958,6 @@ button.button {
 }
 
 
-.all-repos {
-
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 10px;
-
-    margin-top: 30px;
-
-    color: #8fa6c2;
-
-    font-size: 15px;
-
-    transition: color 0.3s;
-
-}
-
-
-.all-repos:hover {
-
-    color: var(--blue-light);
-
-}
-
-
 /* =========================
    GALERIA DE IMAGENS
 ========================= */
@@ -2312,6 +2367,586 @@ button.button {
     .media-web .chat-window {
 
         border-radius: 8px;
+
+    }
+
+}
+
+
+/* =========================
+   PROTÓTIPOS
+   Os chips e os cards são montados pelo script.js
+   (lista PROTOTIPOS).
+========================= */
+
+.prototype-intro {
+
+    max-width: 680px;
+
+    /* Cola a frase no título (.section-title tem 60px embaixo) */
+    margin: -30px 0 32px;
+
+    color: var(--text-muted);
+
+    font-size: 17px;
+
+}
+
+
+.prototype-filters {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 36px;
+
+}
+
+
+/* O visual vem junto com o de .hero-featured a, no hero */
+.chip {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    flex-shrink: 0;
+
+    font: inherit;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+}
+
+
+.chip[aria-pressed="true"] {
+
+    background: rgba(22, 131, 255, 0.22);
+
+    border-color: var(--blue-light);
+
+    color: #fff;
+
+    box-shadow: 0 0 20px rgba(22, 131, 255, 0.2);
+
+}
+
+
+.chip-small {
+
+    padding: 4px 11px;
+
+    font-size: 13px;
+
+}
+
+
+.prototype-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 22px;
+
+    transition: opacity 0.18s ease;
+
+}
+
+
+/* Some rapidinho enquanto o filtro troca os cards */
+.prototype-grid.is-filtering {
+
+    opacity: 0;
+
+}
+
+
+.prototype-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    padding: 14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(8, 29, 59, 0.85),
+            rgba(3, 14, 31, 0.85)
+        );
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s;
+
+}
+
+
+/* O .reveal troca a transição inteira; aqui a borda e o brilho
+   continuam rápidos enquanto a entrada usa os 0.8s de sempre */
+.js .prototype-card.reveal {
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        border-color 0.3s,
+        box-shadow 0.3s;
+
+}
+
+
+/* Com GSAP (entrada e filtro com Flip), só borda e brilho têm transição */
+.has-gsap .prototype-card.reveal {
+
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s;
+
+}
+
+
+/* O display: flex de cima ganharia do [hidden] do navegador */
+.prototype-card[hidden] {
+
+    display: none;
+
+}
+
+
+/* Foco visível no card inteiro quando um link dele tem foco */
+.prototype-card:hover,
+.prototype-card:focus-within {
+
+    border-color: rgba(22, 131, 255, 0.45);
+
+    box-shadow: 0 0 40px rgba(22, 131, 255, 0.1);
+
+}
+
+
+/* Entrada dos cards depois de trocar o filtro, um após o outro */
+.prototype-card.is-entering {
+
+    animation: prototypeIn 0.4s ease backwards;
+
+    animation-delay: calc(var(--ordem, 0) * 60ms);
+
+}
+
+
+@keyframes prototypeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+}
+
+
+/* Janela de navegador (.browser) menor, dentro do card */
+.prototype-browser {
+
+    border-radius: 10px;
+
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+
+}
+
+
+.prototype-media {
+
+    position: relative;
+
+    /* Proporção do print (1200 × 750): o card não pula quando ele carrega */
+    aspect-ratio: 1200 / 750;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(22, 131, 255, 0.22),
+            transparent 65%
+        ),
+        linear-gradient(145deg, #0a2348, #030e1f);
+
+}
+
+
+/* Quadriculado do fundo do site, em escala menor */
+.prototype-media::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(rgba(56, 167, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 167, 255, 0.07) 1px, transparent 1px);
+
+    background-size: 22px 22px;
+
+    mask-image:
+        radial-gradient(circle at 50% 40%, black, transparent 75%);
+
+}
+
+
+/* Placeholder: aparece enquanto não há print (o img some no onerror) */
+.prototype-placeholder {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 16px 24px;
+
+    text-align: center;
+
+}
+
+
+.prototype-placeholder-icon {
+
+    width: 54px;
+    height: 54px;
+
+    padding: 13px;
+
+    border: 1px solid rgba(56, 167, 255, 0.3);
+
+    border-radius: 14px;
+
+    background: rgba(22, 131, 255, 0.12);
+
+    color: var(--blue-light);
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.6;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    box-shadow: 0 0 30px rgba(22, 131, 255, 0.25);
+
+}
+
+
+.prototype-placeholder span {
+
+    max-width: 260px;
+
+    color: #c9d6e6;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    line-height: 1.35;
+
+}
+
+
+.prototype-media img {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: top;
+
+    transition: transform 0.5s ease;
+
+}
+
+
+@media (hover: hover) {
+
+    .prototype-card:hover .prototype-media img {
+
+        transform: scale(1.03);
+
+    }
+
+}
+
+
+.prototype-body {
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 20px 8px 8px;
+
+}
+
+
+.prototype-card h3 {
+
+    font-size: 20px;
+
+    line-height: 1.3;
+
+    letter-spacing: -0.5px;
+
+}
+
+
+.prototype-audience {
+
+    margin-top: 6px;
+
+    color: var(--text-muted);
+
+    font-size: 14.5px;
+
+}
+
+
+.prototype-card .featured-highlights {
+
+    gap: 6px;
+
+    margin-top: 16px;
+
+}
+
+
+.prototype-card .featured-highlights li {
+
+    font-size: 14px;
+
+}
+
+
+.prototype-card .tags {
+
+    margin-top: 18px;
+
+}
+
+
+/* Botões no pé do card, alinhados entre os cards da mesma linha */
+.prototype-footer {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 16px;
+
+    margin-top: auto;
+
+    padding-top: 22px;
+
+}
+
+
+.prototype-variants-label {
+
+    margin-bottom: 8px;
+
+    color: #7b93b0;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+}
+
+
+.prototype-variants ul {
+
+    list-style: none;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+}
+
+
+/* Faixa discreta de contato no fim da seção */
+.prototype-cta {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 16px 24px;
+
+    margin-top: 40px;
+
+    padding: 20px 24px;
+
+    background: rgba(8, 24, 50, 0.5);
+
+    border: 1px solid var(--border);
+
+    border-left: 3px solid var(--blue);
+
+    border-radius: 10px;
+
+}
+
+
+.prototype-cta p {
+
+    color: #c9d6e6;
+
+    font-size: 16px;
+
+}
+
+
+@media (max-width: 980px) {
+
+    .prototype-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+@media (max-width: 620px) {
+
+    .prototype-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+
+    /* No celular os chips ficam numa linha só e rolam para o lado,
+       de ponta a ponta da tela (a margem negativa desfaz o padding
+       da .section) */
+    .prototype-filters {
+
+        flex-wrap: nowrap;
+
+        overflow-x: auto;
+
+        margin: 0 -25px 28px;
+
+        /* Espaço em cima e embaixo para o contorno de foco não ser cortado */
+        padding: 6px 25px;
+
+        scrollbar-width: none;
+
+        overscroll-behavior-x: contain;
+
+        mask-image:
+            linear-gradient(
+                to right,
+                transparent,
+                black 16px,
+                black calc(100% - 16px),
+                transparent
+            );
+
+    }
+
+
+    .prototype-filters::-webkit-scrollbar {
+
+        display: none;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .prototype-filters {
+
+        margin-inline: -20px;
+
+        padding-inline: 20px;
+
+    }
+
+
+    .prototype-intro {
+
+        font-size: 16px;
+
+    }
+
+
+    .prototype-cta {
+
+        padding: 18px 20px;
+
+    }
+
+
+    /* Menor, para "Fale comigo no WhatsApp" caber numa linha em 360px */
+    .prototype-cta .button {
+
+        width: 100%;
+
+        justify-content: center;
+
+        gap: 8px;
+
+        padding-inline: 14px;
+
+        font-size: 15px;
+
+        white-space: nowrap;
 
     }
 
@@ -3144,6 +3779,29 @@ footer {
     .particle {
 
         display: none;
+
+    }
+
+
+    /* Protótipos: o filtro troca os cards na hora, sem zoom no print */
+    .prototype-grid,
+    .prototype-media img {
+
+        transition: none;
+
+    }
+
+
+    .prototype-card.is-entering {
+
+        animation: none;
+
+    }
+
+
+    .prototype-card:hover .prototype-media img {
+
+        transform: none;
 
     }
 

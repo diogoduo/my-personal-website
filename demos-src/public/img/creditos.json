@@ -1,0 +1,506 @@
+{
+  "cantina/horta.webp": {
+    "title": "Margherita Pizza",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/5916950/margherita-pizza"
+  },
+  "cantina/calabresa.webp": {
+    "title": "Pepperoni Pizza with a Mint Leaf",
+    "creator": "MyStockPhotos",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/136375272@N05/48692072833"
+  },
+  "cantina/queijos.webp": {
+    "title": "Mac and Cheese Pizza",
+    "creator": "MyStockPhotos",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/136375272@N05/40299928883"
+  },
+  "cantina/espaguete.webp": {
+    "title": "Spaghetti Bolognese",
+    "creator": "chooyutshing",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/25802865@N08/54706781448"
+  },
+  "cantina/lasanha.webp": {
+    "title": "Lasagna Food",
+    "creator": "Daria Nepriakhina",
+    "license": "cc0",
+    "source": "stocksnap",
+    "link": "https://stocksnap.io/photo/lasagna-food-0FAEA43A95"
+  },
+  "cantina/nhoque.webp": {
+    "title": "Homemade Gnocchi with Peas and Parmesan",
+    "creator": "o.tacke",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/89882948@N05/22821294690"
+  },
+  "cantina/risoto.webp": {
+    "title": "Lance's Risotto at Higgins",
+    "creator": "roland",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/35034347371@N01/30487276"
+  },
+  "cantina/caprese.webp": {
+    "title": "Caprese salad",
+    "creator": "sarahstierch",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/7633518@N08/54050616522"
+  },
+  "cantina/bruschetta.webp": {
+    "title": "Bruschetta",
+    "creator": "sarahstierch",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/7633518@N08/54051484391"
+  },
+  "cantina/tiramisu.webp": {
+    "title": "Homade tiramisu! #tilamisu #tiramisu #homade #haylei #hayleiwu #cake #dessert #sweet",
+    "creator": "haylei wu",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/134974721@N04/23915545221"
+  },
+  "cantina/pannacotta.webp": {
+    "title": "Strawberry panna cotta",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/6026288/photo-image-public-domain-plant-pink"
+  },
+  "cantina/vinho.webp": {
+    "title": "Wine Glass with Red Wine",
+    "creator": "Image Catalog",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/132795455@N08/21911441615"
+  },
+  "cantina/limonada.webp": {
+    "title": "Summer Cocktail",
+    "creator": "Tim Sullivan",
+    "license": "cc0",
+    "source": "stocksnap",
+    "link": "https://stocksnap.io/photo/summer-cocktail-HGO20PXZVV"
+  },
+  "obra/tijolo.webp": {
+    "title": "A large pile of red clay bricks stacked in a disorganized manner. The bricks have visible markings and are surrounded by green foliage and scattered debris on the ground.",
+    "creator": "Mehraz Morshed",
+    "license": "cc0",
+    "source": "wordpress",
+    "link": "https://wordpress.org/photos/photo/7276914117/"
+  },
+  "obra/tinta.webp": {
+    "title": "Paint Can",
+    "creator": "Sarah Pflug",
+    "license": "cc0",
+    "source": "stocksnap",
+    "link": "https://stocksnap.io/photo/paint-can-QLGZGI5CHV"
+  },
+  "obra/ferramenta.webp": {
+    "title": "Carpenter drilling, close up",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/6030182/photo-image-public-domain-hand-wooden"
+  },
+  "obra/vergalhao.webp": {
+    "title": "Reinforcing Steel for Stem Wall at South Abutment (September 12, 2016)",
+    "creator": "MassDOT",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/42009447@N05/29075882214"
+  },
+  "obra/tubos.webp": {
+    "title": "DIY Light Tent",
+    "creator": "deborah.soltesz",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/10836653@N05/4460986239"
+  },
+  "moveis/capa.webp": {
+    "title": "well-equipped woodworker's workshop",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/3294315/free-photo-image-architecture-altar-art"
+  },
+  "moveis/cozinha.webp": {
+    "title": "Free kitchen interior design image",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/5919755/photo-image-light-public-domain-shadow"
+  },
+  "moveis/sala.webp": {
+    "title": "empty interior with minimalist fireplace",
+    "creator": "Foto Miki Digital",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/96511847@N04/9201189979"
+  },
+  "moveis/banheiro.webp": {
+    "title": "Bathroom in Luxury Home",
+    "creator": "Foto Miki Digital",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/96511847@N04/10798221476"
+  },
+  "moveis/escritorio.webp": {
+    "title": "Home Office Toys",
+    "creator": "cogdogblog",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/37996646802@N01/327260700"
+  },
+  "pedra/preto.webp": {
+    "title": "Free abstract black background image",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/5911611/image-background-texture-aesthetic"
+  },
+  "pedra/granito.webp": {
+    "title": "A dark granite countertop is filled with light gray, dark gray, and black flecks.",
+    "creator": "James Huff",
+    "license": "cc0",
+    "source": "wordpress",
+    "link": "https://wordpress.org/photos/photo/781679abb5/"
+  },
+  "pedra/marmore.webp": {
+    "title": "White Marble",
+    "creator": "Flat Lay Photos",
+    "license": "cc0",
+    "source": "stocksnap",
+    "link": "https://stocksnap.io/photo/white-marble-ESDCTK2C7Z"
+  },
+  "pedra/pia.webp": {
+    "title": "beaux-arts Vanderbilt Mansion in Hyde Park NY",
+    "creator": "stareye2001",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/91952228@N00/45985271222"
+  },
+  "pedra/escada.webp": {
+    "title": "Curving white marble stairs Am",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/3305299/free-photo-image-stairs-design-cc0"
+  },
+  "adv/capa.webp": {
+    "title": "Criminal Law Cases",
+    "creator": "Open Grid Scheduler / Grid Engine",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/29155878@N03/21930415010"
+  },
+  "cont/capa.webp": {
+    "title": "Calculator Numbers",
+    "creator": "Martin Vorel",
+    "license": "cc0",
+    "source": "stocksnap",
+    "link": "https://stocksnap.io/photo/calculator-numbers-VVXW9WBTB8"
+  },
+  "cont/escritorio.webp": {
+    "title": "Bright Office Desk",
+    "creator": "mit.87beco",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/199767128@N07/53502262719"
+  },
+  "arq/capa.webp": {
+    "title": "20260526 - Box Living - 13",
+    "creator": "ArtisticPonder",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/197722038@N06/55296434978"
+  },
+  "arq/casa.webp": {
+    "title": "Modern architecture house, real estate",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/6042741/photo-image-public-domain-home-door"
+  },
+  "arq/sala.webp": {
+    "title": "minimalist lounge",
+    "creator": "Foto Miki Digital",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/96511847@N04/9200887261"
+  },
+  "arq/concreto.webp": {
+    "title": "Box Living - Melancholy and Light on the Jutland Coast - 18",
+    "creator": "ArtisticPonder",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/197722038@N06/55137487488"
+  },
+  "arq/escada.webp": {
+    "title": "Directions",
+    "creator": "mpardo.photo",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/130551911@N05/16999310907"
+  },
+  "arq/fachada.webp": {
+    "title": "Close-up of reflecting windows of an office-building and a solitary urban tree in front of the facade - near Amstel station / Omval / Spaklerweg in Amsterdam city; - urban photography by Fons Heijnsbroek, the Netherlands, 2013",
+    "creator": "Amsterdam free photos & pictures of the Dutch city",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/104736837@N03/11416737013"
+  },
+  "arq/interior-2.webp": {
+    "title": "Box Living - Melancholy and Light on the Jutland Coast - 19",
+    "creator": "ArtisticPonder",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/197722038@N06/55137487483"
+  },
+  "arq/interior.webp": {
+    "title": "Modern architecture house, real estate",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/6016876/photo-image-public-domain-house-window"
+  },
+  "obra/cimento.webp": {
+    "title": "Sand Texture",
+    "creator": "shuddabrudda",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/137660437@N05/49268677518"
+  },
+  "obra/areia.webp": {
+    "title": "sand texture 3",
+    "creator": "lisafree54",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/136594255@N06/29052341392"
+  },
+  "obra/piso.webp": {
+    "title": "Fotolia_46003555_Subscription_XXL",
+    "creator": "Foto Miki Digital",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/96511847@N04/10798245064"
+  },
+  "obra/capa.webp": {
+    "title": "2007.08 - 'View over the metro construction site' with the rolling crane overhead; location on the North side of the city, opposite Central Station, on the other side of the water IJ; Dutch city photo + geotag, Fons Heijnsbroek, The Netherlands",
+    "creator": "Amsterdam free photos & pictures of the Dutch city",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/104736837@N03/10572479975"
+  },
+  "moveis/closet.webp": {
+    "title": "Elegant bright walk-in closet",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/6077471/dsc09463"
+  },
+  "pedra/capa.webp": {
+    "title": "Upscale kitchen with breakfast bar",
+    "creator": "Foto Miki Digital",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/96511847@N04/9202951188"
+  },
+  "pedra/cozinha.webp": {
+    "title": null,
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/5947556/free-public-domain-cc0-photo"
+  },
+  "adv/escritorio.webp": {
+    "title": "Round Table, chairs, TV monitor, conference room, 2nd floor, Studio C, Microsoft, Redmond, Washington, USA",
+    "creator": "Wonderlane",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/71401718@N00/5526839767"
+  },
+  "imoveis/capa.webp": {
+    "title": "Fotolia_46003559_Subscription_XL",
+    "creator": "Foto Miki Digital",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/96511847@N04/9200051697"
+  },
+  "imoveis/ap-moema-1.webp": {
+    "title": "Modern apartment building",
+    "creator": "DennisM2",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/14674348@N04/14996764996"
+  },
+  "imoveis/ap-moema-2.webp": {
+    "title": "Modern apartment interior",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/6043332/photo-image-public-domain-table-living-room"
+  },
+  "imoveis/ap-moema-3.webp": {
+    "title": "Housing improvement project goal 1: two-bedroom unit, kitchen and living room",
+    "creator": "YellowstoneNPS",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/80223459@N05/52067000921"
+  },
+  "imoveis/casa-granja-1.webp": {
+    "title": "Suburban housing, real estate",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/6023013/photo-image-public-domain-house-free"
+  },
+  "imoveis/casa-granja-2.webp": {
+    "title": "Beautiful Living Room in Luxury Home",
+    "creator": "Foto Miki Digital",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/96511847@N04/10560383496"
+  },
+  "imoveis/casa-granja-3.webp": {
+    "title": "Free modern kitchen interior image",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/5906894/photo-image-public-domain-kitchen-interior"
+  },
+  "imoveis/studio-vila-mariana-1.webp": {
+    "title": "Free bedroom interior design",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/5903851/photo-image-public-domain-interior-free"
+  },
+  "imoveis/studio-vila-mariana-2.webp": {
+    "title": "OZEN BY ATMOSPHERE - EARTH VILLA BATHROOM INTERIOR 01",
+    "creator": "Hasselkus PR",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/54550615@N03/28277344223"
+  },
+  "imoveis/ap-pinheiros-1.webp": {
+    "title": "Beijing Apartment Balcony",
+    "creator": "Gary Lee Todd, Ph.D.",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/101561334@N08/10563478236"
+  },
+  "imoveis/ap-pinheiros-2.webp": {
+    "title": "Beautiful living-room.",
+    "creator": "Foto Miki Digital",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/96511847@N04/10798290264"
+  },
+  "imoveis/ap-pinheiros-3.webp": {
+    "title": "Free modern kitchen interior image",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/5912749/image-public-domain-kitchen-interior"
+  },
+  "imoveis/cobertura-perdizes-1.webp": {
+    "title": "2016.10 - 'A residential apartments building, as bridge' - Amsterdam photo of modern architecture - picture of heavy concrete construction - geotagged free urban picture, in public domain / Commons CCO; city photography, Fons Heijnsbroek, Netherlands",
+    "creator": "Amsterdam free photos & pictures of the Dutch city",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/104736837@N03/30452706885"
+  },
+  "imoveis/cobertura-perdizes-2.webp": {
+    "title": "Modern apartment interior",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/6043322/photo-image-public-domain-table-living-room"
+  },
+  "imoveis/cobertura-perdizes-3.webp": {
+    "title": "Exclusive Luxury Penthouse Bathroom Interior",
+    "creator": "Foto Miki Digital",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/96511847@N04/9199997115"
+  },
+  "imoveis/sobrado-mooca-1.webp": {
+    "title": "2013.04 - 'Old & modern house facades', with shadows of blossoming elm trees in Spring at the square Kattenburgerplein, on the border of the old city center of Amsterdam; urban photography, Fons Heijnsbroek",
+    "creator": "Amsterdam free photos & pictures of the Dutch city",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/104736837@N03/10985704673"
+  },
+  "imoveis/sobrado-mooca-2.webp": {
+    "title": "Housing improvement project goal 1: two-bedroom unit, living room",
+    "creator": "YellowstoneNPS",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/80223459@N05/52067485855"
+  },
+  "imoveis/sobrado-mooca-3.webp": {
+    "title": "Free modern kitchen interior image",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/5925293/photo-image-public-domain-kitchen-living-room"
+  },
+  "imoveis/sala-paulista-1.webp": {
+    "title": "Office interior",
+    "creator": "Foto Miki Digital",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/96511847@N04/10560649053"
+  },
+  "imoveis/sala-paulista-2.webp": {
+    "title": "office interior",
+    "creator": "Foto Miki Digital",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/96511847@N04/10798088985"
+  },
+  "imoveis/ap-tatuape-1.webp": {
+    "title": "2014.01 - Amsterdam in photo: Modern architecture of the new-built shop area with small streets, called Oosterpoort; a geotagged free urban picture, in public domain / Commons CCO; city photography by Fons Heijnsbroek, The Netherlands",
+    "creator": "Amsterdam free photos & pictures of the Dutch city",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/104736837@N03/12137130084"
+  },
+  "imoveis/ap-tatuape-2.webp": {
+    "title": "Renovated Kitchen and Living Room Combination",
+    "creator": "bcjreno",
+    "license": "cc0",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/163575319@N02/40130802953"
+  },
+  "imoveis/ap-tatuape-3.webp": {
+    "title": "Modern apartment interior",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/6043333/photo-image-public-domain-table-room"
+  },
+  "imoveis/casa-butanta-1.webp": {
+    "title": "Solar panels at Long Island Visitor Center",
+    "creator": "U. S. Fish and Wildlife Service - Northeast Region",
+    "license": "pdm",
+    "source": "flickr",
+    "link": "https://www.flickr.com/photos/43322816@N08/13912422474"
+  },
+  "imoveis/casa-butanta-2.webp": {
+    "title": "Free modern kitchen interior image",
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/5924425/photo-image-public-domain-kitchen-living-room"
+  }
+}
