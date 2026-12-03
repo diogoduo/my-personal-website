@@ -858,7 +858,7 @@ body::before {
 }
 
 
-.scroll-indicator span {
+.scroll-indicator span:not(.scroll-label) {
 
     width: 30px;
 
@@ -982,22 +982,6 @@ body::before {
     transition:
         border-color 0.3s,
         box-shadow 0.3s;
-
-}
-
-
-.has-gsap .skill-card {
-
-    transition:
-        border-color 0.25s,
-        box-shadow 0.25s;
-
-}
-
-
-.has-gsap .skill-card:hover {
-
-    transform: none;
 
 }
 
@@ -1296,106 +1280,6 @@ body::before {
         margin-top: 40px;
 
     }
-
-}
-
-
-/* =========================
-   SKILLS
-========================= */
-
-.skills {
-
-    display: grid;
-
-    /* 9 cards: 3 × 3 no desktop (2 e 1 coluna nas telas menores) */
-    grid-template-columns:
-        repeat(3, 1fr);
-
-    gap: 18px;
-
-    /* necessário para o rotateX/rotateY dos cards aparecer */
-    perspective: 1000px;
-
-}
-
-
-.skill-card {
-
-    padding:
-        30px;
-
-    background:
-        var(--card);
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 10px;
-
-    transition:
-        transform 0.25s,
-        border-color 0.25s,
-        box-shadow 0.25s;
-
-}
-
-
-.skill-card:hover {
-
-    transform:
-        translateY(-8px);
-
-    border-color:
-        rgba(22, 131, 255, 0.5);
-
-    box-shadow:
-        0 15px 40px
-        rgba(0, 0, 0, 0.25),
-        0 0 25px
-        rgba(22, 131, 255, 0.08);
-
-}
-
-
-.skill-icon {
-
-    width: 45px;
-    height: 45px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 8px;
-
-    background:
-        rgba(22, 131, 255, 0.1);
-
-    color:
-        var(--blue-light);
-
-    font-weight: bold;
-
-    margin-bottom: 20px;
-
-}
-
-
-.skill-card h3 {
-
-    margin-bottom: 7px;
-
-}
-
-
-.skill-card p {
-
-    color:
-        #8b9db5;
-
-    font-size: 14px;
 
 }
 
@@ -3210,67 +3094,6 @@ button.button {
 }
 
 
-.certs {
-
-    list-style: none;
-
-    display: grid;
-
-    /* Duas colunas no desktop, uma no celular */
-    grid-template-columns:
-        repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-
-    gap: 14px;
-
-}
-
-
-.certs li {
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-    gap: 4px;
-
-    padding: 18px 20px;
-
-    background: rgba(8, 24, 50, 0.5);
-
-    border: 1px solid var(--border);
-
-    border-left: 3px solid var(--blue);
-
-    border-radius: 8px;
-
-}
-
-
-.certs strong {
-
-    font-size: 15px;
-
-    font-weight: 500;
-
-    line-height: 1.4;
-
-}
-
-
-.certs span {
-
-    color: var(--blue-light);
-
-    font-family:
-        "JetBrains Mono", ui-monospace, monospace;
-
-    font-size: 12px;
-
-}
-
-
 /* =========================
    CONTATO
 ========================= */
@@ -3675,13 +3498,6 @@ footer {
     }
 
 
-    .skills {
-
-        grid-template-columns:
-            repeat(2, 1fr);
-
-    }
-
 
     .education {
 
@@ -3694,13 +3510,6 @@ footer {
 
 
 @media (max-width: 500px) {
-
-    .skills {
-
-        grid-template-columns:
-            1fr;
-
-    }
 
 
     .section {
@@ -3805,4 +3614,665 @@ footer {
 
     }
 
+}
+
+
+/* =========================
+   IDIOMA (PT / EN)
+========================= */
+
+.nav-end {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.lang-switch {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    background: rgba(8, 24, 50, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+
+.lang-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+}
+
+
+.lang-option:hover {
+    color: #fff;
+}
+
+
+.lang-option[aria-pressed="true"] {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 0 14px var(--glow);
+}
+
+
+.lang-flag {
+    width: 16px;
+    height: 11px;
+    flex-shrink: 0;
+    border-radius: 2px;
+}
+
+
+/* Com 7 itens e o seletor de idioma, o menu vira painel antes
+   (as mesmas regras do bloco de 800px, a partir de 1000px) */
+@media (max-width: 1000px) {
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 75px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 25px 25px;
+        background: rgba(2, 8, 23, 0.97);
+        border-bottom: 1px solid var(--border);
+        transform: translateY(-120%);
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s ease;
+    }
+
+    .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav-links li {
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 16px 0;
+        font-size: 16px;
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+}
+
+
+@media (max-width: 380px) {
+
+    .lang-flag {
+        display: none;
+    }
+
+}
+
+
+/* =========================
+   FRASE (SOBRE MIM)
+========================= */
+
+.about-quote {
+    position: relative;
+    max-width: 860px;
+    margin: 70px auto 0;
+    padding: 44px 48px 40px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(22, 131, 255, 0.16), transparent 70%),
+        var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+
+/* Linha de luz no topo do card */
+.about-quote::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue-light), transparent);
+}
+
+
+.about-quote-mark {
+    width: 44px;
+    height: 34px;
+    margin: 0 auto 22px;
+    fill: var(--blue);
+    filter: drop-shadow(0 0 18px var(--glow));
+}
+
+
+.about-quote blockquote p {
+    font-size: clamp(20px, 2.6vw, 28px);
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    text-wrap: balance;
+}
+
+
+.about-quote blockquote p::before {
+    content: "“";
+}
+
+
+.about-quote blockquote p::after {
+    content: "”";
+}
+
+
+.about-quote figcaption {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    color: var(--blue-light);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+
+.about-quote figcaption::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--blue-light);
+}
+
+
+@media (max-width: 600px) {
+
+    .about-quote {
+        margin-top: 50px;
+        padding: 34px 22px 30px;
+    }
+
+}
+
+
+/* =========================
+   HABILIDADES
+   Cards que viram: frente com ícone e nome, verso com o
+   nível (bolinhas) e o que eu faço com a tecnologia.
+========================= */
+
+.skills-lead {
+    max-width: 640px;
+    margin: -30px 0 46px;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+
+.skills-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    color: #c9d6e6;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+
+.skills-subtitle::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--blue);
+    box-shadow: 0 0 14px var(--glow);
+}
+
+
+.skills-subtitle::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+
+.skills-subtitle-soft {
+    margin-top: 56px;
+}
+
+
+.skills-subtitle-soft::before {
+    background: #38d6b0;
+    box-shadow: 0 0 14px rgba(56, 214, 176, 0.35);
+}
+
+
+.skills-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 18px;
+}
+
+
+.skill-group {
+    padding: 20px;
+    background: rgba(8, 24, 50, 0.5);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+
+.skill-group-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+
+.skill-group-number {
+    color: var(--blue-light);
+    font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace;
+}
+
+
+.skill-group-header h4 {
+    flex: 1;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+
+.skill-group-count {
+    min-width: 24px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(22, 131, 255, 0.1);
+    color: var(--blue-light);
+    font: 500 11px/1.2 "JetBrains Mono", ui-monospace, monospace;
+    text-align: center;
+}
+
+
+.skill-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+
+.skill-flip {
+    --brand: var(--blue-light);
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 0.92;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    perspective: 700px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+.skill-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    text-align: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition:
+        transform 0.6s cubic-bezier(0.2, 0.75, 0.25, 1),
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+
+.skill-front {
+    transform: rotateY(0deg);
+}
+
+
+.skill-back {
+    transform: rotateY(180deg);
+    gap: 8px;
+    background:
+        radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 75%),
+        #0a1b36;
+    border-color: color-mix(in srgb, var(--brand) 45%, transparent);
+}
+
+
+/* Stack principal: frente com um toque de azul */
+.skill-flip.is-featured .skill-front {
+    background: linear-gradient(160deg, rgba(22, 131, 255, 0.2), rgba(8, 24, 50, 0.85));
+    border-color: rgba(56, 167, 255, 0.35);
+}
+
+
+.skill-logo {
+    width: 30px;
+    height: 30px;
+    color: var(--brand);
+    fill: currentColor;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--brand) 35%, transparent));
+}
+
+
+.skill-logo.is-line,
+.soft-skill-icon {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+.skill-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+
+.skill-dots {
+    display: flex;
+    gap: 4px;
+}
+
+
+.skill-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(145, 164, 191, 0.25);
+}
+
+
+.skill-dots i.on {
+    background: var(--brand);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+
+
+.skill-desc {
+    color: #c3d2e6;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+
+/* Virar: passando o mouse, com foco do teclado ou ao tocar */
+@media (hover: hover) {
+
+    .skill-flip:hover .skill-front {
+        transform: rotateY(-180deg);
+    }
+
+    .skill-flip:hover .skill-back {
+        transform: rotateY(0deg);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+    }
+
+}
+
+
+.skill-flip:focus-visible .skill-front,
+.skill-flip.is-flipped .skill-front {
+    transform: rotateY(-180deg);
+}
+
+
+.skill-flip:focus-visible .skill-back,
+.skill-flip.is-flipped .skill-back {
+    transform: rotateY(0deg);
+}
+
+
+.skill-flip:focus-visible {
+    outline: none;
+}
+
+
+.skill-flip:focus-visible .skill-back {
+    outline: 2px solid var(--blue-light);
+    outline-offset: 2px;
+}
+
+
+/* Sem animação: troca direto, sem girar */
+@media (prefers-reduced-motion: reduce) {
+
+    .skill-face {
+        transition: opacity 0.2s;
+    }
+
+    .skill-front,
+    .skill-back,
+    .skill-flip:hover .skill-front,
+    .skill-flip:hover .skill-back,
+    .skill-flip.is-flipped .skill-front,
+    .skill-flip.is-flipped .skill-back,
+    .skill-flip:focus-visible .skill-front,
+    .skill-flip:focus-visible .skill-back {
+        transform: none;
+    }
+
+    .skill-back {
+        opacity: 0;
+    }
+
+    .skill-flip:hover .skill-back,
+    .skill-flip.is-flipped .skill-back,
+    .skill-flip:focus-visible .skill-back {
+        opacity: 1;
+    }
+
+}
+
+
+.soft-skills {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 12px;
+}
+
+
+.soft-skill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: rgba(8, 24, 50, 0.5);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+
+.soft-skill:hover {
+    border-color: rgba(56, 214, 176, 0.45);
+    transform: translateY(-2px);
+}
+
+
+.soft-skill-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    padding: 7px;
+    border-radius: 9px;
+    background: rgba(56, 214, 176, 0.1);
+    color: #38d6b0;
+}
+
+
+@media (max-width: 420px) {
+
+    .skill-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================
+   EDUCAÇÃO E CERTIFICAÇÕES
+========================= */
+
+.education-card .education-type {
+    margin-top: 6px;
+    color: var(--blue-light);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12px;
+}
+
+
+.cert-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 16px;
+    /* necessário para o rotateX/rotateY do tilt aparecer */
+    perspective: 1000px;
+}
+
+
+.cert-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+
+.cert-card::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), transparent);
+    opacity: 0.6;
+}
+
+
+.cert-card:hover {
+    border-color: rgba(22, 131, 255, 0.5);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25), 0 0 25px rgba(22, 131, 255, 0.08);
+}
+
+
+.cert-badge {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(22, 131, 255, 0.1);
+    border: 1px solid rgba(56, 167, 255, 0.25);
+    color: var(--blue-light);
+    font: 500 13px/1 "JetBrains Mono", ui-monospace, monospace;
+    letter-spacing: 0.5px;
+}
+
+
+.cert-card-featured .cert-badge {
+    background: linear-gradient(140deg, var(--blue), var(--blue-dark));
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 0 22px var(--glow);
+}
+
+
+.cert-body h3 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+.cert-issuer {
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+
+.cert-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(22, 131, 255, 0.12);
+    color: var(--blue-light);
+    font: 500 12px/1.3 "JetBrains Mono", ui-monospace, monospace;
+}
+
+
+.cert-link {
+    display: inline-flex;
+    gap: 6px;
+    margin-top: 10px;
+    color: var(--blue-light);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+.cert-link:hover {
+    color: #fff;
 }

@@ -102,12 +102,8 @@ if (heroTitle) {
 
 const typingElement = document.getElementById("typing");
 
-const phrases = [
-    "Desenvolvedor de Software",
-    "Apps web e mobile",
-    "React · TypeScript · Node.js",
-    "Profissional de TI"
-];
+// As frases vêm do i18n.js, no idioma escolhido
+let phrases = I18n.t("frases");
 
 if (typingElement) {
 
@@ -116,18 +112,30 @@ if (typingElement) {
         // Mostra a primeira frase inteira, sem animar
         typingElement.textContent = phrases[0];
 
+        I18n.onChange(() => {
+            phrases = I18n.t("frases");
+            typingElement.textContent = phrases[0];
+        });
+
     } else {
 
         // Cópias invisíveis de cada frase atrás do texto: reservam
         // a altura da maior (ver .hero h2 no CSS), senão a página
         // pulava no celular quando a frase quebrava de linha
-        typingElement.closest("h2").append(...phrases.map((phrase) => {
-            const ghost = document.createElement("span");
-            ghost.className = "typing-ghost";
-            ghost.setAttribute("aria-hidden", "true");
-            ghost.textContent = `${phrase} |`;
-            return ghost;
-        }));
+        const typingTitle = typingElement.closest("h2");
+
+        const renderGhosts = () => {
+            typingTitle.querySelectorAll(".typing-ghost").forEach((ghost) => ghost.remove());
+            typingTitle.append(...phrases.map((phrase) => {
+                const ghost = document.createElement("span");
+                ghost.className = "typing-ghost";
+                ghost.setAttribute("aria-hidden", "true");
+                ghost.textContent = `${phrase} |`;
+                return ghost;
+            }));
+        };
+
+        renderGhosts();
 
         let phraseIndex = 0;
         let characterIndex = 0;
@@ -173,6 +181,15 @@ if (typingElement) {
             setTimeout(typeEffect, deleting ? 45 : 80);
 
         };
+
+        // Troca de idioma: recomeça a digitação com as frases novas
+        I18n.onChange(() => {
+            phrases = I18n.t("frases");
+            renderGhosts();
+            phraseIndex = 0;
+            characterIndex = 0;
+            deleting = false;
+        });
 
         typeEffect();
 
@@ -286,9 +303,12 @@ if (navToggle && navLinks) {
         navToggle.setAttribute("aria-expanded", String(open));
         navToggle.setAttribute(
             "aria-label",
-            open ? "Fechar menu" : "Abrir menu"
+            I18n.t(open ? "fecharMenu" : "abrirMenu")
         );
     };
+
+    setMenu(false);
+    I18n.onChange(() => setMenu(navLinks.classList.contains("open")));
 
     navToggle.addEventListener("click", () => {
         setMenu(!navLinks.classList.contains("open"));
@@ -348,7 +368,7 @@ if (sections.length && menuLinks.size) {
 
 
 /* =========================
-   EFEITO 3D NOS CARDS DE HABILIDADES
+   EFEITO 3D NOS CARDS DE CERTIFICAÇÕES
    Só em telas com mouse — no toque o transform
    inline travava o estado de hover.
 ========================= */
@@ -414,8 +434,8 @@ function applyTiltGsap(element, intensity, lift) {
 if (!isTouch && !reduceMotion) {
 
     document
-        .querySelectorAll(".skill-card")
-        .forEach((card) => (useGsap ? applyTiltGsap : applyTilt)(card, 5, -8));
+        .querySelectorAll(".cert-card")
+        .forEach((card) => (useGsap ? applyTiltGsap : applyTilt)(card, 5, -6));
 
 }
 
@@ -486,14 +506,21 @@ if (gallery && typeof gallery.showModal === "function") {
 
         if (!template) return;
 
-        items = [...template.content.querySelectorAll("img")].map((img) => ({
-            src: img.getAttribute("src"),
-            thumb: img.dataset.thumb,
-            width: img.getAttribute("width"),
-            height: img.getAttribute("height"),
-            title: img.dataset.title,
-            alt: img.alt
-        }));
+        items = [...template.content.querySelectorAll("img")].map((img) => {
+
+            // Legenda em inglês, se for o idioma escolhido (ver i18n.js)
+            const english = I18n.galeria(img.getAttribute("src"));
+
+            return {
+                src: img.getAttribute("src"),
+                thumb: img.dataset.thumb,
+                width: img.getAttribute("width"),
+                height: img.getAttribute("height"),
+                title: english?.[0] ?? img.dataset.title,
+                alt: english?.[1] ?? img.alt
+            };
+
+        });
 
         titleElement.textContent = template.dataset.title;
 
@@ -502,7 +529,7 @@ if (gallery && typeof gallery.showModal === "function") {
             const button = document.createElement("button");
             button.type = "button";
             button.className = "gallery-thumb";
-            button.setAttribute("aria-label", `Imagem ${i + 1}: ${item.title}`);
+            button.setAttribute("aria-label", `${I18n.t("imagem")} ${i + 1}: ${item.title}`);
             button.addEventListener("click", () => show(i));
 
             const thumb = document.createElement("img");
@@ -596,12 +623,15 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
     const label = button.querySelector("span");
     let timer = null;
 
+    label.textContent = I18n.t("copiar");
+    I18n.onChange(() => (label.textContent = I18n.t("copiar")));
+
     button.addEventListener("click", async () => {
 
         try {
 
             await navigator.clipboard.writeText(button.dataset.copy);
-            label.textContent = "Copiado!";
+            label.textContent = I18n.t("copiado");
 
         } catch {
 
@@ -611,12 +641,12 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
             range.selectNodeContents(button.previousElementSibling);
             getSelection().removeAllRanges();
             getSelection().addRange(range);
-            label.textContent = "Selecionado";
+            label.textContent = I18n.t("selecionado");
 
         }
 
         clearTimeout(timer);
-        timer = setTimeout(() => (label.textContent = "Copiar"), 2000);
+        timer = setTimeout(() => (label.textContent = I18n.t("copiar")), 2000);
 
     });
 
@@ -638,143 +668,168 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
 
 // A ordem aqui é a ordem dos chips (o "Todos" vem antes)
 const CATEGORIAS_PROTOTIPOS = {
-    cardapios: "Cardápios",
-    catalogo: "Sites com catálogo",
-    institucional: "Sites institucionais",
-    sistemas: "Sistemas"
+    cardapios: ["Cardápios", "Menus"],
+    catalogo: ["Sites com catálogo", "Catalog sites"],
+    institucional: ["Sites institucionais", "Business sites"],
+    sistemas: ["Sistemas", "Systems"]
 };
 
+// Cada texto vem em par: [português, inglês]
 const PROTOTIPOS = [
     {
         id: "cardapio",
-        nome: "Cardápio digital com pedido pelo WhatsApp",
+        nome: ["Cardápio digital com pedido pelo WhatsApp", "Digital menu with WhatsApp ordering"],
         categoria: "cardapios",
         icone: "prato",
-        paraQuem: "Para restaurantes, pizzarias e lanchonetes",
+        paraQuem: ["Para restaurantes, pizzarias e lanchonetes", "For restaurants, pizzerias and snack bars"],
         destaques: [
-            "Pratos com foto, tamanhos e adicionais",
-            "Entrega ou retirada, com forma de pagamento",
-            "O pedido chega pronto no WhatsApp da loja"
+            ["Pratos com foto, tamanhos e adicionais", "Dishes with photos, sizes and add-ons"],
+            ["Entrega ou retirada, com forma de pagamento", "Delivery or pickup, with payment method"],
+            ["O pedido chega pronto no WhatsApp da loja", "The order arrives ready on the restaurant's WhatsApp"]
         ],
         tags: ["React", "TypeScript", "Tailwind CSS", "WhatsApp"],
         rota: "/cardapio",
-        alt: "Cardápio da Cantina Dona Ida: pratos por categoria com foto e, ao lado, o pedido com subtotal e entrega"
+        alt: [
+            "Cardápio da Cantina Dona Ida: a capa com a mesa posta e os pratos em destaque",
+            "Cantina Dona Ida menu: the cover with a set table and the featured dishes"
+        ]
     },
     {
         id: "cardapio-ar",
-        nome: "Cardápio com realidade aumentada",
+        nome: ["Cardápio com realidade aumentada", "Augmented reality menu"],
         categoria: "cardapios",
         icone: "cubo",
-        paraQuem: "Para restaurantes que querem mostrar o prato antes do pedido",
+        paraQuem: ["Para restaurantes que querem mostrar o prato antes do pedido", "For restaurants that want to show the dish before the order"],
         destaques: [
-            "Pratos em 3D e na sua mesa pelo celular",
-            "Gira com o dedo e mostra o tamanho real",
-            "Pedido da mesa enviado pelo WhatsApp"
+            ["Pratos em 3D e na sua mesa pelo celular", "3D dishes, right on your table through the phone"],
+            ["Gira com o dedo e mostra o tamanho real", "Spin it with your finger and see the real size"],
+            ["Pedido da mesa enviado pelo WhatsApp", "Table order sent via WhatsApp"]
         ],
         tags: ["React", "TypeScript", "Tailwind CSS", "model-viewer", "Three.js"],
         rota: "/cardapio-ar",
-        alt: "Cardápio da Brasa Lab com um hambúrguer em 3D na capa e os lanches logo abaixo"
+        alt: [
+            "Cardápio da Brasa Lab com um hambúrguer em 3D na capa e os lanches logo abaixo",
+            "Brasa Lab menu with a 3D burger on the cover and the dishes right below"
+        ]
     },
     {
         id: "imoveis",
-        nome: "Site de imobiliária e corretor",
+        nome: ["Site de imobiliária e corretor", "Real estate agency website"],
         categoria: "catalogo",
         icone: "casa",
-        paraQuem: "Para imobiliárias e corretores autônomos",
+        paraQuem: ["Para imobiliárias e corretores autônomos", "For real estate agencies and independent brokers"],
         destaques: [
-            "Busca por tipo, bairro, quartos e vagas",
-            "Fotos, mapa e simulador de financiamento",
-            "Favoritos e visita agendada pelo WhatsApp"
+            ["Busca por tipo, bairro, quartos e vagas", "Search by type, neighborhood, bedrooms and parking"],
+            ["Fotos, mapa e simulador de financiamento", "Photos, map and mortgage simulator"],
+            ["Favoritos e visita agendada pelo WhatsApp", "Favorites and visits scheduled via WhatsApp"]
         ],
         tags: ["React", "TypeScript", "Tailwind CSS", "WhatsApp"],
         rota: "/imoveis",
-        alt: "Página inicial da Alameda Imóveis com a busca por tipo de imóvel e bairro"
+        alt: [
+            "Página inicial da Alameda Imóveis com a busca por tipo de imóvel e bairro",
+            "Alameda Imóveis home page with the search by property type and neighborhood"
+        ]
     },
     {
         id: "catalogo",
-        nome: "Catálogo com orçamento pelo WhatsApp",
+        nome: ["Catálogo com orçamento pelo WhatsApp", "Catalog with quotes via WhatsApp"],
         categoria: "catalogo",
         icone: "etiqueta",
-        paraQuem: "Para lojas que vendem sob orçamento",
+        paraQuem: ["Para lojas que vendem sob orçamento", "For stores that sell by quote"],
         destaques: [
-            "Produtos por categoria, com variações",
-            "Calcula m², caixas de piso e metros de parede",
-            "A lista do orçamento vai direto para o WhatsApp"
+            ["Produtos por categoria, com variações", "Products by category, with variants"],
+            ["Calcula m², caixas de piso e metros de parede", "Calculates m², tile boxes and wall meters"],
+            ["A lista do orçamento vai direto para o WhatsApp", "The quote list goes straight to WhatsApp"]
         ],
         tags: ["React", "TypeScript", "Tailwind CSS", "WhatsApp"],
         variantes: [
-            { nome: "Material de construção", rota: "/catalogo/material-de-construcao" },
-            { nome: "Móveis planejados", rota: "/catalogo/moveis-planejados" },
-            { nome: "Marmoraria", rota: "/catalogo/marmoraria" }
+            { nome: ["Material de construção", "Building materials"], rota: "/catalogo/material-de-construcao" },
+            { nome: ["Móveis planejados", "Custom furniture"], rota: "/catalogo/moveis-planejados" },
+            { nome: ["Marmoraria", "Marble & granite"], rota: "/catalogo/marmoraria" }
         ],
-        alt: "Catálogo da Granitto Marmoraria: a chamada com uma cozinha de granito e as pedras por categoria"
+        alt: [
+            "Catálogo da Casa Forte Material de Construção: a chamada sobre a foto de uma obra e o menu de categorias",
+            "Casa Forte building materials catalog: the header over a construction site photo and the category menu"
+        ]
     },
     {
         id: "institucional",
-        nome: "Site institucional",
+        nome: ["Site institucional", "Business website"],
         categoria: "institucional",
         icone: "predio",
-        paraQuem: "Para escritórios e profissionais liberais",
+        paraQuem: ["Para escritórios e profissionais liberais", "For firms and independent professionals"],
         destaques: [
-            "Serviços, equipe, depoimentos e perguntas frequentes",
-            "Contato com formulário e WhatsApp",
-            "Planos na contabilidade e portfólio na arquitetura"
+            ["Serviços, equipe, depoimentos e perguntas frequentes", "Services, team, testimonials and FAQ"],
+            ["Contato com formulário e WhatsApp", "Contact form and WhatsApp"],
+            ["Planos na contabilidade e portfólio na arquitetura", "Plans for accounting and a portfolio for architecture"]
         ],
         tags: ["React", "TypeScript", "Tailwind CSS"],
         variantes: [
-            { nome: "Advocacia", rota: "/institucional/advocacia" },
-            { nome: "Contabilidade", rota: "/institucional/contabilidade" },
-            { nome: "Arquitetura", rota: "/institucional/arquitetura" }
+            { nome: ["Advocacia", "Law firm"], rota: "/institucional/advocacia" },
+            { nome: ["Contabilidade", "Accounting"], rota: "/institucional/contabilidade" },
+            { nome: ["Arquitetura", "Architecture"], rota: "/institucional/arquitetura" }
         ],
-        alt: "Site da Moura Bastos Advogados com a chamada para agendar uma consulta"
+        alt: [
+            "Site da Moura Bastos Advogados com a chamada para agendar uma consulta",
+            "Moura Bastos Advogados website with the call to book a consultation"
+        ]
     },
     {
         id: "odonto",
-        nome: "Sistema de clínica odontológica",
+        nome: ["Sistema de clínica odontológica", "Dental clinic system"],
         categoria: "sistemas",
         icone: "dente",
-        paraQuem: "Para dentistas e clínicas odontológicas",
+        paraQuem: ["Para dentistas e clínicas odontológicas", "For dentists and dental clinics"],
         destaques: [
-            "Agenda por dentista, com aviso de horário ocupado",
-            "Odontograma que vira orçamento com um toque",
-            "Orçamentos com desconto, parcelas e envio ao paciente"
+            ["Agenda por dentista, com aviso de horário ocupado", "Schedule per dentist, with busy-slot warnings"],
+            ["Odontograma que vira orçamento com um toque", "Dental chart that becomes a quote in one tap"],
+            ["Orçamentos com desconto, parcelas e envio ao paciente", "Quotes with discounts, installments and sending to the patient"]
         ],
         tags: ["React", "TypeScript", "Tailwind CSS"],
         rota: "/odonto",
-        alt: "Ficha de um paciente com o odontograma e o dente 26 marcado com cárie a tratar"
+        alt: [
+            "Ficha de um paciente com o odontograma e o dente 26 marcado com cárie a tratar",
+            "Patient record with the dental chart and tooth 26 marked with a cavity to treat"
+        ]
     },
     {
         id: "vet",
-        nome: "Sistema de clínica veterinária",
+        nome: ["Sistema de clínica veterinária", "Veterinary clinic system"],
         categoria: "sistemas",
         icone: "pata",
-        paraQuem: "Para clínicas veterinárias",
+        paraQuem: ["Para clínicas veterinárias", "For veterinary clinics"],
         destaques: [
-            "Agenda e ficha de cada pet com o tutor",
-            "Carteira de vacinas com lembrete pelo WhatsApp",
-            "Prontuário com receita e curva de peso"
+            ["Agenda e ficha de cada pet com o tutor", "Schedule and a record for each pet with its owner"],
+            ["Carteira de vacinas com lembrete pelo WhatsApp", "Vaccine card with WhatsApp reminders"],
+            ["Prontuário com receita e curva de peso", "Medical records with prescriptions and weight curve"]
         ],
         tags: ["React", "TypeScript", "Tailwind CSS"],
         rota: "/vet",
-        alt: "Painel da Patas & Pelos com a agenda do dia e as vacinas para avisar os tutores"
+        alt: [
+            "Painel da Patas & Pelos com a agenda do dia e as vacinas para avisar os tutores",
+            "Patas & Pelos dashboard with today's schedule and the vaccines to remind owners about"
+        ]
     },
     {
         id: "oficina",
-        nome: "Sistema de ordem de serviço",
+        nome: ["Sistema de ordem de serviço", "Service order system"],
         categoria: "sistemas",
         icone: "chave",
-        paraQuem: "Para oficinas mecânicas e assistências técnicas",
+        paraQuem: ["Para oficinas mecânicas e assistências técnicas", "For auto repair shops and electronics repair services"],
         destaques: [
-            "Ordens de serviço em colunas, do orçamento à entrega",
-            "Serviços e peças da tabela, com baixa no estoque",
-            "Aviso ao cliente pelo WhatsApp e OS para imprimir"
+            ["Ordens de serviço em colunas, do orçamento à entrega", "Service orders in columns, from quote to delivery"],
+            ["Serviços e peças da tabela, com baixa no estoque", "Services and parts from the price list, with stock deduction"],
+            ["Aviso ao cliente pelo WhatsApp e OS para imprimir", "Customer notice via WhatsApp and printable service order"]
         ],
         tags: ["React", "TypeScript", "Tailwind CSS"],
         variantes: [
-            { nome: "Oficina mecânica", rota: "/oficina/mecanica" },
-            { nome: "Assistência técnica", rota: "/oficina/assistencia" }
+            { nome: ["Oficina mecânica", "Auto repair shop"], rota: "/oficina/mecanica" },
+            { nome: ["Assistência técnica", "Electronics repair"], rota: "/oficina/assistencia" }
         ],
-        alt: "Painel da Torque Auto Center com as ordens de serviço separadas por situação"
+        alt: [
+            "Painel da Torque Auto Center em clima de corrida: os carros no box, o medidor de ocupação e as ordens de serviço por situação",
+            "Torque Auto Center dashboard with a racing look: the cars in the shop, the occupancy gauge and the service orders by status"
+        ]
     }
 ];
 
@@ -803,20 +858,25 @@ if (prototypeGrid && prototypeFilters) {
 
     const demoLink = (rota) => escapeHTML(DEMOS_BASE + rota);
 
+    // Texto que troca com o idioma: português no conteúdo, inglês no data-en
+    // (o i18n.js faz a troca); par = [português, inglês]
+    const bilingual = ([pt, en]) =>
+        `<span data-en="${escapeHTML(en)}">${escapeHTML(pt)}</span>`;
+
     const renderVariants = (demo) => {
 
         if (!demo.variantes?.length) return "";
 
         return `
             <div class="prototype-variants">
-                <p class="prototype-variants-label" aria-hidden="true">Versões</p>
-                <ul aria-label="Versões: ${escapeHTML(demo.nome)}">
+                <p class="prototype-variants-label" aria-hidden="true" data-en="${escapeHTML(I18N_JS.en.versoes)}">${escapeHTML(I18N_JS.pt.versoes)}</p>
+                <ul>
                     ${demo.variantes.map((variante) => `
                         <li>
                             <a class="chip chip-small"
                                href="${demoLink(variante.rota)}"
                                target="_blank" rel="noopener">
-                                ${escapeHTML(variante.nome)}<span class="sr-only"> (abre em nova aba)</span>
+                                ${bilingual(variante.nome)}<span class="sr-only"> <span data-en="${escapeHTML(I18N_JS.en.novaAba)}">${escapeHTML(I18N_JS.pt.novaAba)}</span></span>
                             </a>
                         </li>
                     `).join("")}
@@ -828,7 +888,6 @@ if (prototypeGrid && prototypeFilters) {
 
     const renderCard = (demo) => {
 
-        const nome = escapeHTML(demo.nome);
         const rotaPrincipal = demo.rota ?? demo.variantes?.[0]?.rota ?? "/";
 
         return `
@@ -846,13 +905,14 @@ if (prototypeGrid && prototypeFilters) {
 
                         <div class="prototype-placeholder" aria-hidden="true">
                             <svg class="prototype-placeholder-icon" viewBox="0 0 24 24">${ICONES_PROTOTIPOS[demo.icone] ?? ""}</svg>
-                            <span>${nome}</span>
+                            ${bilingual(demo.nome)}
                         </div>
 
                         <img src="assets/prototipos/${escapeHTML(demo.id)}.webp"
                              width="1200" height="750"
                              loading="lazy" decoding="async"
-                             alt="${escapeHTML(demo.alt)}">
+                             alt="${escapeHTML(demo.alt[0])}"
+                             data-alt-en="${escapeHTML(demo.alt[1])}">
 
                     </div>
 
@@ -860,12 +920,12 @@ if (prototypeGrid && prototypeFilters) {
 
                 <div class="prototype-body">
 
-                    <h3>${nome}</h3>
+                    <h3>${bilingual(demo.nome)}</h3>
 
-                    <p class="prototype-audience">${escapeHTML(demo.paraQuem)}</p>
+                    <p class="prototype-audience">${bilingual(demo.paraQuem)}</p>
 
                     <ul class="featured-highlights">
-                        ${demo.destaques.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}
+                        ${demo.destaques.map((item) => `<li>${bilingual(item)}</li>`).join("")}
                     </ul>
 
                     <div class="tags">
@@ -879,9 +939,9 @@ if (prototypeGrid && prototypeFilters) {
                         <a class="button primary button-compact"
                            href="${demoLink(rotaPrincipal)}"
                            target="_blank" rel="noopener">
-                            Abrir demo
+                            <span data-en="${escapeHTML(I18N_JS.en.abrirDemo)}">${escapeHTML(I18N_JS.pt.abrirDemo)}</span>
                             <span aria-hidden="true">↗</span>
-                            <span class="sr-only">: ${nome} (abre em nova aba)</span>
+                            <span class="sr-only">: ${bilingual(demo.nome)} ${bilingual([I18N_JS.pt.novaAba, I18N_JS.en.novaAba])}</span>
                         </a>
 
                     </div>
@@ -901,9 +961,21 @@ if (prototypeGrid && prototypeFilters) {
     // Sem o print (ainda), a imagem sai e fica o placeholder
     cardsTemplate.content.querySelectorAll(".prototype-media img").forEach((image) => {
         image.onerror = () => image.remove();
+        image.dataset.altPt = image.alt;
     });
 
+    // Textos no idioma atual antes de entrar na página
+    I18n.register(cardsTemplate.content);
+
+    const translateAlts = () => {
+        prototypeGrid.querySelectorAll("img[data-alt-en]").forEach((image) => {
+            image.alt = I18n.lang === "en" ? image.dataset.altEn : image.dataset.altPt;
+        });
+    };
+
     prototypeGrid.append(cardsTemplate.content);
+    translateAlts();
+    I18n.onChange(translateAlts);
 
     const prototypeCards = [...prototypeGrid.querySelectorAll(".prototype-card")];
 
@@ -913,20 +985,26 @@ if (prototypeGrid && prototypeFilters) {
 
 
     // Chips de filtro
-    const filters = [["todos", "Todos"], ...Object.entries(CATEGORIAS_PROTOTIPOS)];
+    const filters = [
+        ["todos", [I18N_JS.pt.todos, I18N_JS.en.todos]],
+        ...Object.entries(CATEGORIAS_PROTOTIPOS)
+    ];
 
-    prototypeFilters.replaceChildren(...filters.map(([value, label]) => {
+    prototypeFilters.replaceChildren(...filters.map(([value, [labelPt, labelEn]]) => {
 
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "chip";
         chip.dataset.filtro = value;
-        chip.textContent = label;
+        chip.dataset.en = labelEn;
+        chip.textContent = labelPt;
         chip.setAttribute("aria-pressed", String(value === "todos"));
 
         return chip;
 
     }));
+
+    I18n.register(prototypeFilters);
 
     const filterChips = [...prototypeFilters.querySelectorAll(".chip")];
     const filterStatus = document.getElementById("prototipos-status");
@@ -960,9 +1038,13 @@ if (prototypeGrid && prototypeFilters) {
         }
 
         if (filterStatus) {
-            const where = category === "todos" ? "" : ` em ${CATEGORIAS_PROTOTIPOS[category]}`;
+            const english = I18n.lang === "en";
+            const where = category === "todos"
+                ? ""
+                : ` ${I18n.t("em")} ${CATEGORIAS_PROTOTIPOS[category][english ? 1 : 0]}`;
+            const [one, many] = I18n.t("prototipo");
             filterStatus.textContent =
-                `${visible} ${visible === 1 ? "protótipo" : "protótipos"}${where}`;
+                `${visible} ${visible === 1 ? one : many}${where}`;
         }
 
     };
@@ -1053,9 +1135,208 @@ const prototypeWhatsapp = document.getElementById("prototipos-whatsapp");
 
 if (prototypeWhatsapp) {
 
-    const message = "Olá, Diogo! Vi seus protótipos no portfólio e quero saber mais.";
+    // A mensagem já vem no idioma de quem está vendo
+    const updateWhatsapp = () => {
+        prototypeWhatsapp.href =
+            `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(I18n.t("whatsapp"))}`;
+    };
 
-    prototypeWhatsapp.href =
-        `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(message)}`;
+    updateWhatsapp();
+    I18n.onChange(updateWhatsapp);
+
+}
+
+
+/* =========================
+   HABILIDADES
+   Cada grupo vira um bloco de cards que viram: na frente o
+   ícone e o nome, no verso o nível (1 a 5) e o que eu faço
+   com a tecnologia. Para mudar um nível, edite só o número.
+   - icone: id do símbolo em assets/skills.svg, ou uma das
+     chaves de ICONES_HABILIDADES (desenhados aqui)
+   - cor: cor da marca, usada no ícone
+   - destaque: true para a stack principal (card azul)
+   Textos em par: [português, inglês]
+========================= */
+
+const HABILIDADES = [
+    {
+        grupo: ["Front-end", "Front-end"],
+        itens: [
+            { nome: "React", icone: "react", cor: "#61dafb", nivel: 4, destaque: true, desc: ["Interfaces com hooks, rotas e estado", "UIs with hooks, routing and state"] },
+            { nome: "TypeScript", icone: "typescript", cor: "#4b8fdc", nivel: 4, destaque: true, desc: ["Front-end e back-end tipados", "Typed front end and back end"] },
+            { nome: "JavaScript", icone: "javascript", cor: "#f7df1e", nivel: 4, desc: ["DOM, async e módulos", "DOM, async and modules"] },
+            { nome: "HTML & CSS", icone: "html5", cor: "#f06a3b", nivel: 5, desc: ["Semântico, acessível e responsivo", "Semantic, accessible and responsive"] },
+            { nome: "Tailwind CSS", icone: "tailwindcss", cor: "#38bdf8", nivel: 4, desc: ["Telas rápidas e consistentes", "Fast, consistent interfaces"] },
+            { nome: "Three.js", icone: "threedotjs", cor: "#e8eef7", nivel: 3, desc: ["Mapas e modelos 3D na web", "3D maps and models on the web"] }
+        ]
+    },
+    {
+        grupo: ["Back-end", "Back-end"],
+        itens: [
+            { nome: "Node.js", icone: "nodedotjs", cor: "#6cc24a", nivel: 4, destaque: true, desc: ["APIs REST com Express", "REST APIs with Express"] },
+            { nome: "Prisma", icone: "prisma", cor: "#e8eef7", nivel: 4, desc: ["Modelagem e migrations", "Data modeling and migrations"] },
+            { nome: "C# / .NET", icone: "dotnet", cor: "#a179dc", nivel: 3, desc: ["ASP.NET Core e Entity Framework", "ASP.NET Core and Entity Framework"] },
+            { nome: "PHP", icone: "php", cor: "#8f9ad6", nivel: 3, desc: ["Lojas e sites com PDO", "Stores and websites with PDO"] }
+        ]
+    },
+    {
+        grupo: ["Mobile", "Mobile"],
+        itens: [
+            { nome: "React Native", icone: "react", cor: "#61dafb", nivel: 4, destaque: true, desc: ["Apps para iOS e Android", "iOS and Android apps"] },
+            { nome: "Expo", icone: "expo", cor: "#e8eef7", nivel: 4, desc: ["Câmera, voz e modo offline", "Camera, voice and offline mode"] }
+        ]
+    },
+    {
+        grupo: ["Banco de dados", "Databases"],
+        itens: [
+            { nome: "PostgreSQL", icone: "postgresql", cor: "#7a9ef0", nivel: 4, destaque: true, desc: ["Modelagem, índices e constraints", "Modeling, indexes and constraints"] },
+            { nome: "Supabase", icone: "supabase", cor: "#3ecf8e", nivel: 4, desc: ["Auth, RLS e sincronização", "Auth, RLS and sync"] },
+            { nome: "SQLite", icone: "sqlite", cor: "#5aa9e6", nivel: 4, desc: ["Banco local offline-first", "Offline-first local database"] },
+            { nome: "SQL Server", icone: "sqlserver", cor: "#ef6b60", nivel: 3, desc: ["Com Entity Framework no .NET", "With Entity Framework on .NET"] }
+        ]
+    },
+    {
+        grupo: ["Ferramentas e IA", "Tools & AI"],
+        itens: [
+            { nome: "Git & GitHub", icone: "github", cor: "#e8eef7", nivel: 4, desc: ["Versionamento e pull requests", "Version control and pull requests"] },
+            { nome: "Docker", icone: "docker", cor: "#2496ed", nivel: 3, desc: ["Ambientes e deploy em contêiner", "Containerized environments and deploys"] },
+            { nome: "GitHub Actions", icone: "githubactions", cor: "#4a9dff", nivel: 3, desc: ["Testes a cada envio", "Tests on every push"] },
+            { nome: "Jest & Vitest", icone: "vitest", cor: "#8fc23a", nivel: 3, desc: ["Testes automatizados", "Automated testing"] },
+            { nome: "Vite", icone: "vite", cor: "#8b91ff", nivel: 4, desc: ["Build rápido no front-end", "Fast front-end builds"] },
+            { nome: "Gemini API", icone: "googlegemini", cor: "#a99be6", nivel: 3, desc: ["Chats e assistentes com IA", "AI chats and assistants"] }
+        ]
+    },
+    {
+        grupo: ["Além do código", "Beyond code"],
+        itens: [
+            { nome: ["Suporte técnico", "Tech support"], icone: "suporte", cor: "#38a7ff", nivel: 5, desc: ["Hardware, redes e Help Desk", "Hardware, networking and Help Desk"] },
+            { nome: ["Inglês", "English"], icone: "idioma", cor: "#38a7ff", nivel: 4, desc: ["C1 no EF SET, leitura técnica e conversa", "C1 on EF SET, technical reading and conversation"] }
+        ]
+    }
+];
+
+const SOFT_SKILLS = [
+    { icone: "conversa", texto: ["Comunicação com usuários", "Communicating with users"] },
+    { icone: "quebra-cabeca", texto: ["Resolução de problemas", "Problem solving"] },
+    { icone: "bandeira", texto: ["Iniciativa e autonomia", "Initiative and ownership"] },
+    { icone: "livro", texto: ["Aprendizado rápido", "Fast learner"] },
+    { icone: "equipe", texto: ["Trabalho em equipe", "Teamwork"] },
+    { icone: "lista", texto: ["Organização e prioridades", "Organization and priorities"] }
+];
+
+// Ícones de traço (24 × 24) para o que não é marca
+const ICONES_HABILIDADES = {
+    suporte: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/>',
+    idioma: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+    conversa: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
+    "quebra-cabeca": '<path d="M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4h-4v-2a2 2 0 1 0-4 0v2H6v-4H4a2 2 0 1 1 0-4h2V6h4z"/>',
+    bandeira: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+    livro: '<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h13"/><path d="M9 7h6"/>',
+    equipe: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/>',
+    lista: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>'
+};
+
+const skillGroups = document.getElementById("skills-groups");
+const softSkillsList = document.getElementById("soft-skills");
+
+if (skillGroups && softSkillsList) {
+
+    const escapeText = (text) => String(text).replace(
+        /[&<>"']/g,
+        (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]
+    );
+
+    // Nome fixo ("React") ou em par (["Inglês", "English"])
+    const pair = (value) => (Array.isArray(value) ? value : [value, value]);
+
+    const bilingual = (value, className = "") => {
+        const [pt, en] = pair(value);
+        const classes = className ? ` class="${className}"` : "";
+        return pt === en
+            ? `<span${classes}>${escapeText(pt)}</span>`
+            : `<span${classes} data-en="${escapeText(en)}">${escapeText(pt)}</span>`;
+    };
+
+    const icon = (name, className) => ICONES_HABILIDADES[name]
+        ? `<svg class="${className} is-line" viewBox="0 0 24 24" aria-hidden="true">${ICONES_HABILIDADES[name]}</svg>`
+        : `<svg class="${className}" aria-hidden="true"><use href="assets/skills.svg#${escapeText(name)}"></use></svg>`;
+
+    const dots = (level) => Array.from(
+        { length: 5 },
+        (_, i) => `<i${i < level ? ' class="on"' : ""}></i>`
+    ).join("");
+
+    const renderSkill = (skill) => `
+        <li>
+            <button type="button"
+                    class="skill-flip${skill.destaque ? " is-featured" : ""}"
+                    style="--brand: ${escapeText(skill.cor)}"
+                    aria-pressed="false">
+                <span class="skill-face skill-front">
+                    ${icon(skill.icone, "skill-logo")}
+                    ${bilingual(skill.nome, "skill-name")}
+                </span>
+                <span class="skill-face skill-back">
+                    <span class="skill-dots" role="img" data-level="${skill.nivel}">${dots(skill.nivel)}</span>
+                    ${bilingual(skill.desc, "skill-desc")}
+                </span>
+            </button>
+        </li>
+    `;
+
+    const template = document.createElement("template");
+
+    template.innerHTML = HABILIDADES.map((group, index) => `
+        <div class="skill-group reveal">
+            <div class="skill-group-header">
+                <span class="skill-group-number">${String(index + 1).padStart(2, "0")}</span>
+                <h4>${bilingual(group.grupo)}</h4>
+                <span class="skill-group-count">${group.itens.length}</span>
+            </div>
+            <ul class="skill-grid">
+                ${group.itens.map(renderSkill).join("")}
+            </ul>
+        </div>
+    `).join("");
+
+    I18n.register(template.content);
+    skillGroups.append(template.content);
+
+    softSkillsList.innerHTML = SOFT_SKILLS.map((skill) => `
+        <li class="soft-skill">
+            ${icon(skill.icone, "soft-skill-icon")}
+            ${bilingual(skill.texto)}
+        </li>
+    `).join("");
+
+    I18n.register(softSkillsList);
+
+    // "Nível 4 de 5" para leitor de tela, no idioma atual
+    const labelLevels = () => {
+        skillGroups.querySelectorAll(".skill-dots").forEach((element) => {
+            element.setAttribute("aria-label", I18n.t("nivel")(Number(element.dataset.level)));
+        });
+    };
+
+    labelLevels();
+    I18n.onChange(labelLevels);
+
+    revealOnScroll([...skillGroups.querySelectorAll(".skill-group")]);
+
+    // Com mouse, o card vira ao passar por cima (CSS). No toque,
+    // vira e desvira a cada toque.
+    const canHover = window.matchMedia("(hover: hover)").matches;
+
+    skillGroups.addEventListener("click", (event) => {
+
+        const card = event.target.closest(".skill-flip");
+
+        if (!card || (canHover && event.detail > 0)) return;
+
+        const flipped = card.classList.toggle("is-flipped");
+        card.setAttribute("aria-pressed", String(flipped));
+
+    });
 
 }

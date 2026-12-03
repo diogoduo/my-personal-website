@@ -22,7 +22,8 @@ tela de 1440 × 900, sem a faixa de demonstração do topo.
 | Clínica veterinária | `vet.webp` |
 | Ordem de serviço | `oficina.webp` |
 
-Nas demos com versões vale um print só.
+Nas demos com versões vale um print só: o da primeira versão da lista,
+que é a que o "Abrir demo" do card abre.
 
 ## Tamanho
 

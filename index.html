@@ -20,6 +20,7 @@
     <meta property="og:description"
           content="Portfólio de Diogo Duo: BookIt (reserva de salas e eventos), FitVibe (app de treino e dieta), Proware (loja de PCs), Heaven Games (loja de jogos com suporte por IA) e protótipos para pequenos negócios.">
     <meta property="og:locale" content="pt_BR">
+    <meta property="og:locale:alternate" content="en_US">
     <meta property="og:url" content="https://diogoduo.github.io/my-personal-website/">
     <meta property="og:image" content="https://diogoduo.github.io/my-personal-website/assets/foto-diogo.jpg">
     <meta name="twitter:card" content="summary">
@@ -41,7 +42,7 @@
 
 <body>
 
-    <a href="#inicio" class="skip-link">Pular para o conteúdo</a>
+    <a href="#inicio" class="skip-link" data-i18n="skip">Pular para o conteúdo</a>
 
     <!-- ÍCONES (reaproveitados nos botões) -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -52,6 +53,23 @@
                 <path d="M21 16l-5-5-9 9"/>
             </g>
         </symbol>
+        <!-- Bandeiras do seletor de idioma -->
+        <symbol id="flag-br" viewBox="0 0 28 20">
+            <rect width="28" height="20" rx="3" fill="#229e45"/>
+            <path d="M14 3l10 7-10 7-10-7z" fill="#f8e509"/>
+            <circle cx="14" cy="10" r="4.2" fill="#2b49a3"/>
+            <path d="M9.9 9.2c2.8-.6 5.9-.1 8.2 1.4" stroke="#fff" stroke-width=".9" fill="none"/>
+        </symbol>
+        <symbol id="flag-us" viewBox="0 0 28 20">
+            <rect width="28" height="20" rx="3" fill="#fff"/>
+            <path d="M0 1.5h28M0 4.6h28M0 7.7h28M0 10.8h28M0 13.9h28M0 17h28" stroke="#c8102e" stroke-width="1.55"/>
+            <rect width="12.5" height="10.8" fill="#1f3a7a"/>
+            <g fill="#fff">
+                <circle cx="2.5" cy="2.3" r=".7"/><circle cx="6.2" cy="2.3" r=".7"/><circle cx="9.9" cy="2.3" r=".7"/>
+                <circle cx="4.3" cy="5.4" r=".7"/><circle cx="8" cy="5.4" r=".7"/>
+                <circle cx="2.5" cy="8.5" r=".7"/><circle cx="6.2" cy="8.5" r=".7"/><circle cx="9.9" cy="8.5" r=".7"/>
+            </g>
+        </symbol>
     </svg>
 
     <!-- FUNDO ANIMADO -->
@@ -60,31 +78,48 @@
     <!-- NAVBAR -->
     <header class="header">
 
-        <nav class="navbar" aria-label="Navegação principal">
+        <nav class="navbar" aria-label="Navegação principal" data-i18n-attr="aria-label:nav.aria">
 
             <a href="#inicio" class="logo">
                 Diogo <span>Duo</span>
             </a>
 
             <ul class="nav-links" id="nav-links">
-                <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#projetos">Projetos</a></li>
-                <li><a href="#prototipos">Protótipos</a></li>
-                <li><a href="#habilidades">Habilidades</a></li>
-                <li><a href="#experiencia">Experiência</a></li>
-                <li><a href="#contato">Contato</a></li>
+                <li><a href="#sobre" data-i18n="nav.sobre">Sobre</a></li>
+                <li><a href="#projetos" data-i18n="nav.projetos">Projetos</a></li>
+                <li><a href="#prototipos" data-i18n="nav.prototipos">Protótipos</a></li>
+                <li><a href="#habilidades" data-i18n="nav.habilidades">Habilidades</a></li>
+                <li><a href="#experiencia" data-i18n="nav.experiencia">Experiência</a></li>
+                <li><a href="#certificacoes" data-i18n="nav.certificacoes">Certificações</a></li>
+                <li><a href="#contato" data-i18n="nav.contato">Contato</a></li>
             </ul>
 
-            <button class="nav-toggle"
-                    id="nav-toggle"
-                    type="button"
-                    aria-label="Abrir menu"
-                    aria-expanded="false"
-                    aria-controls="nav-links">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <div class="nav-end">
+
+                <!-- Idioma: o i18n.js cuida do clique e do aria-pressed -->
+                <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.grupo">
+                    <button type="button" class="lang-option" data-lang="pt" aria-pressed="true" lang="pt-BR" title="Português">
+                        <svg class="lang-flag" aria-hidden="true"><use href="#flag-br"></use></svg>
+                        PT
+                    </button>
+                    <button type="button" class="lang-option" data-lang="en" aria-pressed="false" lang="en" title="English">
+                        <svg class="lang-flag" aria-hidden="true"><use href="#flag-us"></use></svg>
+                        EN
+                    </button>
+                </div>
+
+                <button class="nav-toggle"
+                        id="nav-toggle"
+                        type="button"
+                        aria-label="Abrir menu"
+                        aria-expanded="false"
+                        aria-controls="nav-links">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
 
         </nav>
 
@@ -102,10 +137,10 @@
 
                 <div class="status">
                     <span class="status-dot"></span>
-                    Disponível para oportunidades
+                    <span data-i18n="hero.status">Disponível para oportunidades</span>
                 </div>
 
-                <p class="hello">
+                <p class="hello" data-i18n="hero.ola">
                     Olá, eu sou
                 </p>
 
@@ -120,7 +155,7 @@
                     </span>
                 </h2>
 
-                <p class="hero-description">
+                <p class="hero-description" data-i18n="hero.descricao">
                     Formado em Análise e Desenvolvimento de Sistemas, crio
                     aplicações <strong>web e mobile</strong> de ponta a ponta,
                     do banco de dados à interface. Hoje atuo em Help Desk
@@ -130,11 +165,11 @@
                 <div class="hero-buttons">
 
                     <a href="#projetos" class="button primary">
-                        Ver meus projetos
+                        <span data-i18n="hero.projetos">Ver meus projetos</span>
                         <span aria-hidden="true">→</span>
                     </a>
 
-                    <a href="#contato" class="button secondary">
+                    <a href="#contato" class="button secondary" data-i18n="hero.contato">
                         Entre em contato
                     </a>
 
@@ -142,7 +177,7 @@
 
                 <div class="hero-featured">
 
-                    <span>Em destaque:</span>
+                    <span data-i18n="hero.destaque">Em destaque:</span>
 
                     <a href="#bookit">BookIt</a>
 
@@ -171,7 +206,7 @@
 
             <div class="scroll-indicator">
                 <span></span>
-                Role para explorar
+                <span class="scroll-label" data-i18n="hero.rolar">Role para explorar</span>
             </div>
 
         </section>
@@ -185,8 +220,8 @@
                 <span>01</span>
 
                 <div>
-                    <p>Conheça um pouco</p>
-                    <h2>Sobre mim</h2>
+                    <p data-i18n="sobre.kicker">Conheça um pouco</p>
+                    <h2 data-i18n="sobre.titulo">Sobre mim</h2>
                 </div>
 
             </div>
@@ -195,7 +230,7 @@
 
                 <div class="about-text">
 
-                    <p>
+                    <p data-i18n="sobre.p1">
                         Moro em São Paulo e comecei na tecnologia ainda no
                         ensino médio, no <strong>técnico integrado em
                         Informática do SENAC</strong>. Depois me formei em
@@ -203,7 +238,7 @@
                         Sistemas</strong> pela Universidade Paulista (UNIP).
                     </p>
 
-                    <p>
+                    <p data-i18n="sobre.p2">
                         Desde 2025 trabalho com <strong>suporte técnico na
                         Faculdade de Medicina da USP</strong>. No dia a dia,
                         lido com usuários, sistemas internos e resolução de
@@ -211,7 +246,7 @@
                         de um sistema de reserva de salas para a faculdade.
                     </p>
 
-                    <p>
+                    <p data-i18n="sobre.p3">
                         Por iniciativa própria, comecei a desenvolvê-lo com
                         React, TypeScript, Node.js e PostgreSQL, e hoje ele é
                         o <strong>BookIt</strong>, que cuida de salas, eventos
@@ -221,7 +256,7 @@
                         mantenho este portfólio.
                     </p>
 
-                    <p>
+                    <p data-i18n="sobre.p4">
                         Tenho <strong>inglês C1</strong> (EF SET) e hoje busco
                         minha <strong>primeira oportunidade como
                         desenvolvedor júnior</strong>.
@@ -234,11 +269,28 @@
                     <img src="assets/foto-diogo.jpg"
                          width="738" height="984"
                          loading="lazy" decoding="async"
-                         alt="Foto de Diogo Duo sorrindo, de óculos e camiseta preta">
+                         alt="Foto de Diogo Duo sorrindo, de óculos e camiseta preta"
+                         data-i18n-attr="alt:sobre.foto">
 
                 </div>
 
             </div>
+
+
+            <!-- FRASE (as aspas vêm do CSS) -->
+            <figure class="about-quote reveal">
+
+                <svg class="about-quote-mark" viewBox="0 0 48 36" aria-hidden="true">
+                    <path d="M0 36V21.6C0 9.4 6.1 2.2 18.2 0l2.3 5.4C14 7.3 10.8 11 10.4 16.6H19V36zm27 0V21.6C27 9.4 33.1 2.2 45.2 0l2.3 5.4C41 7.3 37.8 11 37.4 16.6H46V36z"/>
+                </svg>
+
+                <blockquote>
+                    <p data-i18n="sobre.frase">A lealdade é uma via de mão dupla. Se estou exigindo isso de você, então pode ter certeza de que também terá isso de mim.</p>
+                </blockquote>
+
+                <figcaption>Diogo Duo</figcaption>
+
+            </figure>
 
 
             <!-- FATOS RÁPIDOS -->
@@ -250,7 +302,7 @@
                         <circle cx="12" cy="10" r="2.5"/>
                     </svg>
                     <div>
-                        <p class="fact-label">Localização</p>
+                        <p class="fact-label" data-i18n="fato.local">Localização</p>
                         <p class="fact-value">São Paulo, SP</p>
                     </div>
                 </li>
@@ -261,8 +313,8 @@
                         <path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>
                     </svg>
                     <div>
-                        <p class="fact-label">Formação</p>
-                        <p class="fact-value">ADS · UNIP</p>
+                        <p class="fact-label" data-i18n="fato.formacao">Formação</p>
+                        <p class="fact-value" data-i18n="fato.formacao.valor">ADS · UNIP</p>
                     </div>
                 </li>
 
@@ -272,8 +324,8 @@
                         <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>
                     </svg>
                     <div>
-                        <p class="fact-label">Idiomas</p>
-                        <p class="fact-value">Inglês C1 · Espanhol</p>
+                        <p class="fact-label" data-i18n="fato.idiomas">Idiomas</p>
+                        <p class="fact-value" data-i18n="fato.idiomas.valor">Inglês C1 · Espanhol</p>
                     </div>
                 </li>
 
@@ -284,8 +336,8 @@
                         <circle cx="12" cy="12" r="1"/>
                     </svg>
                     <div>
-                        <p class="fact-label">Objetivo</p>
-                        <p class="fact-value">Primeira vaga como dev júnior</p>
+                        <p class="fact-label" data-i18n="fato.objetivo">Objetivo</p>
+                        <p class="fact-value" data-i18n="fato.objetivo.valor">Primeira vaga como dev júnior</p>
                     </div>
                 </li>
 
@@ -302,8 +354,8 @@
                 <span>02</span>
 
                 <div>
-                    <p>O que estou construindo</p>
-                    <h2>Projetos</h2>
+                    <p data-i18n="projetos.kicker">O que estou construindo</p>
+                    <h2 data-i18n="projetos.titulo">Projetos</h2>
                 </div>
 
             </div>
@@ -317,13 +369,13 @@
 
                     <div class="featured-info">
 
-                        <p class="featured-kicker">
+                        <p class="featured-kicker" data-i18n="bookit.kicker">
                             Web · Full stack com IA
                         </p>
 
                         <h3>BookIt</h3>
 
-                        <p class="featured-description">
+                        <p class="featured-description" data-i18n="bookit.descricao">
                             Sistema de reserva de salas e espaços para
                             instituições de ensino, do pedido de uma aula ao
                             evento com orçamento e pagamento. Quem pede
@@ -332,7 +384,7 @@
                             dia, com aviso por e-mail em cada etapa.
                         </p>
 
-                        <p class="featured-note">
+                        <p class="featured-note" data-i18n="bookit.nota">
                             Começou como o sistema de reserva de salas da
                             Faculdade de Medicina da USP, que iniciei por conta
                             própria a partir do Help Desk, e cresceu para
@@ -341,22 +393,22 @@
                         </p>
 
                         <ul class="featured-highlights">
-                            <li>
+                            <li data-i18n="bookit.d1">
                                 Reservas únicas ou recorrentes, com as salas em
                                 ordem de adequação e conflito barrado também no
                                 PostgreSQL
                             </li>
-                            <li>
+                            <li data-i18n="bookit.d2">
                                 Eventos com orçamento automático, pré-reserva,
                                 autorização da Diretoria e pagamento com
                                 comprovante
                             </li>
-                            <li>
+                            <li data-i18n="bookit.d3">
                                 Plantão da equipe com chaves e salas, painéis
                                 para TV e chamados de mídia (GLPI) presos à
                                 reserva
                             </li>
-                            <li>
+                            <li data-i18n="bookit.d4">
                                 Kit, um assistente de IA que consulta o sistema
                                 e só aprova pedidos depois do OK da equipe
                             </li>
@@ -379,7 +431,7 @@
                                     class="button secondary button-compact"
                                     data-gallery="galeria-bookit">
                                 <svg class="icon" aria-hidden="true"><use href="#icon-images"></use></svg>
-                                Imagens
+                                <span data-i18n="projetos.imagens">Imagens</span>
                                 <span class="button-count">12</span>
                             </button>
 
@@ -400,7 +452,8 @@
                             <img src="assets/projetos/bookit/analise.jpg"
                                  width="1440" height="900"
                                  loading="lazy" decoding="async"
-                                 alt="Análise de um pedido no BookIt: as salas aparecem da mais para a menos adequada, com a recomendada em destaque e o botão de aprovar">
+                                 alt="Análise de um pedido no BookIt: as salas aparecem da mais para a menos adequada, com a recomendada em destaque e o botão de aprovar"
+                                 data-i18n-attr="alt:bookit.alt1">
 
                         </div>
 
@@ -408,7 +461,8 @@
                             <img src="assets/projetos/bookit/celular.jpg"
                                  width="390" height="844"
                                  loading="lazy" decoding="async"
-                                 alt="Minhas reservas no celular, com as chaves do dia e a próxima reserva">
+                                 alt="Minhas reservas no celular, com as chaves do dia e a próxima reserva"
+                                 data-i18n-attr="alt:bookit.alt2">
                         </div>
 
                     </div>
@@ -422,13 +476,13 @@
 
                     <div class="featured-info">
 
-                        <p class="featured-kicker">
+                        <p class="featured-kicker" data-i18n="fitvibe.kicker">
                             Mobile · iOS e Android
                         </p>
 
                         <h3>FitVibe</h3>
 
-                        <p class="featured-description">
+                        <p class="featured-description" data-i18n="fitvibe.descricao">
                             App de treino e dieta offline-first, com
                             sincronização e rede social. Tudo é gravado
                             primeiro no celular, então funciona sem sinal na
@@ -438,25 +492,25 @@
                         </p>
 
                         <ul class="featured-highlights">
-                            <li>
+                            <li data-i18n="fitvibe.d1">
                                 Treino com progressão de carga série por série,
                                 recordes e timer de descanso
                             </li>
-                            <li>
+                            <li data-i18n="fitvibe.d2">
                                 Dieta com a tabela TACO, leitor de código de
                                 barras e meta de calorias que se ajusta pelo
                                 gasto real
                             </li>
-                            <li>
+                            <li data-i18n="fitvibe.d3">
                                 Assistente por voz com IA: "almocei 200 g de
                                 arroz" vira um registro para conferir
                             </li>
-                            <li>
+                            <li data-i18n="fitvibe.d4">
                                 Gasto × consumo, progresso com medidas e fotos,
                                 e feed social com a privacidade garantida no
                                 próprio banco (RLS)
                             </li>
-                            <li>
+                            <li data-i18n="fitvibe.d5">
                                 Mais de 230 testes automatizados
                             </li>
                         </ul>
@@ -477,7 +531,7 @@
                                     class="button secondary button-compact"
                                     data-gallery="galeria-fitvibe">
                                 <svg class="icon" aria-hidden="true"><use href="#icon-images"></use></svg>
-                                Imagens
+                                <span data-i18n="projetos.imagens">Imagens</span>
                                 <span class="button-count">5</span>
                             </button>
 
@@ -491,21 +545,24 @@
                             <img src="assets/projetos/fitvibe/treino-ao-vivo.jpg"
                                  width="739" height="1600"
                                  loading="lazy" decoding="async"
-                                 alt="Treino em andamento: séries de aquecimento e de trabalho com a carga sugerida e o RIR">
+                                 alt="Treino em andamento: séries de aquecimento e de trabalho com a carga sugerida e o RIR"
+                                 data-i18n-attr="alt:fitvibe.alt1">
                         </div>
 
                         <div class="phone phone-center" data-gallery="galeria-fitvibe" data-gallery-start="0">
                             <img src="assets/projetos/fitvibe/hoje.jpg"
                                  width="591" height="1280"
                                  loading="lazy" decoding="async"
-                                 alt="Tela Hoje: anéis de calorias, proteína e água, e o gasto × consumo do dia">
+                                 alt="Tela Hoje: anéis de calorias, proteína e água, e o gasto × consumo do dia"
+                                 data-i18n-attr="alt:fitvibe.alt2">
                         </div>
 
                         <div class="phone phone-side" data-gallery="galeria-fitvibe" data-gallery-start="3">
                             <img src="assets/projetos/fitvibe/dieta.jpg"
                                  width="739" height="1600"
                                  loading="lazy" decoding="async"
-                                 alt="Dieta: almoço com os alimentos da tabela TACO e as calorias de cada um">
+                                 alt="Dieta: almoço com os alimentos da tabela TACO e as calorias de cada um"
+                                 data-i18n-attr="alt:fitvibe.alt3">
                         </div>
 
                     </div>
@@ -519,13 +576,13 @@
 
                     <div class="featured-info">
 
-                        <p class="featured-kicker">
+                        <p class="featured-kicker" data-i18n="proware.kicker">
                             Web · E-commerce
                         </p>
 
                         <h3>Proware</h3>
 
-                        <p class="featured-description">
+                        <p class="featured-description" data-i18n="proware.descricao">
                             Loja online de computadores onde o cliente monta o
                             PC peça por peça, com checagem de compatibilidade
                             em tempo real, ou escolhe um PC pronto. Tem um
@@ -533,7 +590,7 @@
                             pedidos e preços.
                         </p>
 
-                        <p class="featured-note">
+                        <p class="featured-note" data-i18n="proware.nota">
                             Começou no ensino médio como um site estático de
                             quatro páginas, feito em equipe. A versão 2.0 foi
                             refeita do zero com as mesmas linguagens, sem
@@ -541,25 +598,25 @@
                         </p>
 
                         <ul class="featured-highlights">
-                            <li>
+                            <li data-i18n="proware.d1">
                                 Configurador que bloqueia peças incompatíveis,
                                 explica o motivo e calcula o consumo de energia
                             </li>
-                            <li>
+                            <li data-i18n="proware.d2">
                                 Checkout com endereço pelo CEP, Pix, cartão ou
                                 boleto, e e-mail a cada etapa do pedido
                             </li>
-                            <li>
+                            <li data-i18n="proware.d3">
                                 Painel com faturamento, gráfico de vendas,
                                 pedidos, clientes, e-mails enviados e catálogo
                                 de preços
                             </li>
-                            <li>
+                            <li data-i18n="proware.d4">
                                 Preços recalculados no servidor, proteção CSRF,
                                 recuperação de senha por e-mail e 28 testes
                                 automatizados
                             </li>
-                            <li>
+                            <li data-i18n="proware.d5">
                                 Publicada na internet em Docker, com os testes
                                 rodando a cada envio no GitHub Actions
                             </li>
@@ -580,7 +637,7 @@
                                     class="button secondary button-compact"
                                     data-gallery="galeria-proware">
                                 <svg class="icon" aria-hidden="true"><use href="#icon-images"></use></svg>
-                                Imagens
+                                <span data-i18n="projetos.imagens">Imagens</span>
                                 <span class="button-count">8</span>
                             </button>
 
@@ -601,7 +658,8 @@
                             <img src="assets/projetos/proware/inicio.jpg"
                                  width="1440" height="900"
                                  loading="lazy" decoding="async"
-                                 alt="Página inicial da Proware: “O PC dos seus sonhos, peça por peça”, com os botões Começar a montar e Ver PCs prontos">
+                                 alt="Página inicial da Proware: “O PC dos seus sonhos, peça por peça”, com os botões Começar a montar e Ver PCs prontos"
+                                 data-i18n-attr="alt:proware.alt1">
 
                         </div>
 
@@ -609,7 +667,8 @@
                             <img src="assets/projetos/proware/card-celular.jpg"
                                  width="390" height="844"
                                  loading="lazy" decoding="async"
-                                 alt="A página inicial da Proware no celular">
+                                 alt="A página inicial da Proware no celular"
+                                 data-i18n-attr="alt:proware.alt2">
                         </div>
 
                     </div>
@@ -623,13 +682,13 @@
 
                     <div class="featured-info">
 
-                        <p class="featured-kicker">
+                        <p class="featured-kicker" data-i18n="heaven.kicker">
                             Web · Full stack com IA
                         </p>
 
                         <h3>Heaven Games</h3>
 
-                        <p class="featured-description">
+                        <p class="featured-description" data-i18n="heaven.descricao">
                             Loja de jogos fictícia com uma central de suporte
                             completa: a IAjudinha, um chat com IA (Google
                             Gemini) que conhece o catálogo e abre chamados
@@ -638,7 +697,7 @@
                             responder e resolver cada caso.
                         </p>
 
-                        <p class="featured-note">
+                        <p class="featured-note" data-i18n="heaven.nota">
                             Começou como o PIM IV, projeto da graduação em ADS,
                             e depois foi refatorado para o portfólio: API
                             protegida com JWT, banco com migrations e ambiente
@@ -646,22 +705,22 @@
                         </p>
 
                         <ul class="featured-highlights">
-                            <li>
+                            <li data-i18n="heaven.d1">
                                 Chat que responde em cerca de 1 segundo com os
                                 jogos e preços reais do catálogo e abre
                                 chamados no meio da conversa
                             </li>
-                            <li>
+                            <li data-i18n="heaven.d2">
                                 Painel da equipe com fila priorizada,
                                 indicadores por status e histórico de mensagens
                                 de cada chamado
                             </li>
-                            <li>
+                            <li data-i18n="heaven.d3">
                                 Perfis no token JWT: cada cliente só vê os
                                 próprios chamados, e as senhas ficam guardadas
                                 com BCrypt
                             </li>
-                            <li>
+                            <li data-i18n="heaven.d4">
                                 Chave da IA só no servidor e limite de
                                 requisições por IP no login e no chat
                             </li>
@@ -683,7 +742,7 @@
                                     class="button secondary button-compact"
                                     data-gallery="galeria-heaven">
                                 <svg class="icon" aria-hidden="true"><use href="#icon-images"></use></svg>
-                                Imagens
+                                <span data-i18n="projetos.imagens">Imagens</span>
                                 <span class="button-count">3</span>
                             </button>
 
@@ -704,7 +763,8 @@
                             <img src="assets/projetos/heaven-games/inicio.jpg"
                                  width="1280" height="800"
                                  loading="lazy" decoding="async"
-                                 alt="Página inicial da Heaven Games: “Onde a diversidade cria mundos épicos”, com capas de jogos e uma prévia da conversa com a IAjudinha">
+                                 alt="Página inicial da Heaven Games: “Onde a diversidade cria mundos épicos”, com capas de jogos e uma prévia da conversa com a IAjudinha"
+                                 data-i18n-attr="alt:heaven.alt1">
 
                         </div>
 
@@ -712,7 +772,8 @@
                             <img src="assets/projetos/heaven-games/card-chat.jpg"
                                  width="403" height="611"
                                  loading="lazy" decoding="async"
-                                 alt="Conversa com a IAjudinha: o cliente pergunta quais jogos de terror a loja tem e qual deles dá para jogar com amigos">
+                                 alt="Conversa com a IAjudinha: o cliente pergunta quais jogos de terror a loja tem e qual deles dá para jogar com amigos"
+                                 data-i18n-attr="alt:heaven.alt2">
                         </div>
 
                     </div>
@@ -734,13 +795,13 @@
                 <span>03</span>
 
                 <div>
-                    <p>Para pequenos negócios</p>
-                    <h2>Protótipos</h2>
+                    <p data-i18n="proto.kicker">Para pequenos negócios</p>
+                    <h2 data-i18n="proto.titulo">Protótipos</h2>
                 </div>
 
             </div>
 
-            <p class="prototype-intro reveal">
+            <p class="prototype-intro reveal" data-i18n="proto.intro">
                 Demos funcionais de sites e sistemas para pequenos negócios:
                 cardápios, catálogos, clínicas e oficinas. Os dados são
                 fictícios e dá para clicar em tudo.
@@ -749,7 +810,8 @@
             <div class="prototype-filters reveal"
                  id="prototipos-filtros"
                  role="group"
-                 aria-label="Filtrar protótipos por tipo"></div>
+                 aria-label="Filtrar protótipos por tipo"
+                 data-i18n-attr="aria-label:proto.filtros"></div>
 
             <div class="prototype-grid" id="prototipos-grid"></div>
 
@@ -758,7 +820,7 @@
 
             <div class="prototype-cta reveal">
 
-                <p>Tem um negócio e quer um desses?</p>
+                <p data-i18n="proto.cta">Tem um negócio e quer um desses?</p>
 
                 <!-- O script.js completa o link com o WHATSAPP_NUMERO -->
                 <a href="https://wa.me/"
@@ -768,9 +830,9 @@
                     <svg class="icon icon-line" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>
                     </svg>
-                    Fale comigo no WhatsApp
+                    <span data-i18n="proto.whatsapp">Fale comigo no WhatsApp</span>
                     <span aria-hidden="true">↗</span>
-                    <span class="sr-only">(abre em nova aba)</span>
+                    <span class="sr-only" data-i18n="nova-aba">(abre em nova aba)</span>
                 </a>
 
             </div>
@@ -778,7 +840,10 @@
         </section>
 
 
-        <!-- HABILIDADES -->
+        <!-- HABILIDADES
+             Os cards são gerados pelo script.js a partir da lista
+             HABILIDADES (nome, ícone, nível de 1 a 5 e descrição).
+             Os ícones ficam em assets/skills.svg. -->
         <section id="habilidades" class="section">
 
             <div class="section-title reveal">
@@ -786,149 +851,24 @@
                 <span>04</span>
 
                 <div>
-                    <p>O que eu uso</p>
-                    <h2>Habilidades</h2>
+                    <p data-i18n="skills.kicker">O que eu uso</p>
+                    <h2 data-i18n="skills.titulo">Habilidades</h2>
                 </div>
 
             </div>
 
-            <div class="skills reveal">
+            <p class="skills-lead reveal" data-i18n="skills.lead">
+                A stack por trás dos meus projetos, do banco de dados à
+                tela. Passe o mouse ou toque num card para ver o nível.
+            </p>
 
-                <div class="skill-card">
+            <h3 class="skills-subtitle reveal" data-i18n="skills.hard">Hard skills</h3>
 
-                    <div class="skill-icon">
-                        TS
-                    </div>
+            <div class="skills-groups" id="skills-groups"></div>
 
-                    <h3>TypeScript</h3>
+            <h3 class="skills-subtitle skills-subtitle-soft reveal" data-i18n="skills.soft">Soft skills</h3>
 
-                    <p>
-                        Front-end e back-end tipados
-                    </p>
-
-                </div>
-
-
-                <div class="skill-card">
-
-                    <div class="skill-icon">
-                        JSX
-                    </div>
-
-                    <h3>React</h3>
-
-                    <p>
-                        Interfaces web com Tailwind CSS
-                    </p>
-
-                </div>
-
-
-                <div class="skill-card">
-
-                    <div class="skill-icon">
-                        RN
-                    </div>
-
-                    <h3>React Native</h3>
-
-                    <p>
-                        Apps iOS e Android com Expo
-                    </p>
-
-                </div>
-
-
-                <div class="skill-card">
-
-                    <div class="skill-icon">
-                        API
-                    </div>
-
-                    <h3>Node.js</h3>
-
-                    <p>
-                        APIs com Express e Prisma
-                    </p>
-
-                </div>
-
-
-                <div class="skill-card">
-
-                    <div class="skill-icon">
-                        PHP
-                    </div>
-
-                    <h3>PHP</h3>
-
-                    <p>
-                        Sites e lojas com PDO e SQLite
-                    </p>
-
-                </div>
-
-
-                <div class="skill-card">
-
-                    <div class="skill-icon">
-                        DB
-                    </div>
-
-                    <h3>Bancos de dados</h3>
-
-                    <p>
-                        PostgreSQL, Supabase, SQLite e SQL Server
-                    </p>
-
-                </div>
-
-
-                <div class="skill-card">
-
-                    <div class="skill-icon">
-                        C#
-                    </div>
-
-                    <h3>C# e .NET</h3>
-
-                    <p>
-                        APIs com ASP.NET Core e Entity Framework
-                    </p>
-
-                </div>
-
-
-                <div class="skill-card">
-
-                    <div class="skill-icon">
-                        &lt;/&gt;
-                    </div>
-
-                    <h3>HTML5 e CSS3</h3>
-
-                    <p>
-                        Web e responsividade
-                    </p>
-
-                </div>
-
-
-                <div class="skill-card">
-
-                    <div class="skill-icon">
-                        IT
-                    </div>
-
-                    <h3>Suporte Técnico</h3>
-
-                    <p>
-                        Hardware, redes e Help Desk
-                    </p>
-
-                </div>
-
-            </div>
+            <ul class="soft-skills reveal" id="soft-skills"></ul>
 
         </section>
 
@@ -941,8 +881,8 @@
                 <span>05</span>
 
                 <div>
-                    <p>Minha trajetória</p>
-                    <h2>Experiência</h2>
+                    <p data-i18n="exp.kicker">Minha trajetória</p>
+                    <h2 data-i18n="exp.titulo">Experiência</h2>
                 </div>
 
             </div>
@@ -953,7 +893,7 @@
 
                     <div class="timeline-dot"></div>
 
-                    <div class="timeline-date">
+                    <div class="timeline-date" data-i18n="exp.data">
                         Mar/2025 — Atual
                     </div>
 
@@ -961,32 +901,32 @@
 
                         <h3>Help Desk</h3>
 
-                        <h4>
+                        <h4 data-i18n="exp.empresa">
                             WTime Business Intelligence — Alocado na FMUSP
                         </h4>
 
-                        <p>
+                        <p data-i18n="exp.resumo">
                             Suporte técnico a docentes, alunos e funcionários
                             da Faculdade de Medicina da USP, presencial e
                             remoto.
                         </p>
 
                         <ul class="timeline-list">
-                            <li>
+                            <li data-i18n="exp.d1">
                                 Diagnóstico e resolução de incidentes de
                                 hardware, software, rede e e-mail, com registro
                                 e acompanhamento de chamados
                             </li>
-                            <li>
+                            <li data-i18n="exp.d2">
                                 Configuração e preparação de computadores e
                                 periféricos para os setores da faculdade
                             </li>
-                            <li>
+                            <li data-i18n="exp.d3">
                                 Suporte aos sistemas internos da instituição,
                                 identificando falhas e direcionando-as às
                                 equipes responsáveis
                             </li>
-                            <li>
+                            <li data-i18n="exp.d4">
                                 Identifiquei a necessidade de um sistema de
                                 reserva de salas na FMUSP e, por iniciativa
                                 própria, iniciei seu desenvolvimento, que hoje
@@ -1011,8 +951,8 @@
                 <span>06</span>
 
                 <div>
-                    <p>Formação e certificações</p>
-                    <h2>Educação</h2>
+                    <p data-i18n="edu.kicker">Onde estudei</p>
+                    <h2 data-i18n="edu.titulo">Educação</h2>
                 </div>
 
             </div>
@@ -1025,12 +965,16 @@
                         2024 — 2026
                     </span>
 
-                    <h3>
+                    <h3 data-i18n="edu.ads">
                         Análise e Desenvolvimento de Sistemas
                     </h3>
 
                     <p>
                         Universidade Paulista — UNIP
+                    </p>
+
+                    <p class="education-type" data-i18n="edu.ads.tipo">
+                        Tecnólogo (graduação)
                     </p>
 
                 </div>
@@ -1042,11 +986,11 @@
                         2020 — 2022
                     </span>
 
-                    <h3>
+                    <h3 data-i18n="edu.tecnico">
                         Técnico em Informática
                     </h3>
 
-                    <p>
+                    <p data-i18n="edu.tecnico.escola">
                         SENAC São Paulo — Ensino Médio Integrado
                     </p>
 
@@ -1054,24 +998,62 @@
 
             </div>
 
+        </section>
 
-            <!-- CERTIFICAÇÕES -->
-            <h3 class="subsection-title reveal">Certificações</h3>
 
-            <ul class="certs reveal">
-                <li>
-                    <strong>EF SET English Certificate</strong>
-                    <span>C1 Advanced</span>
+        <!-- CERTIFICAÇÕES
+             Para um certificado com link, coloque dentro do card:
+             <a class="cert-link" href="URL" target="_blank" rel="noopener">
+                 <span data-i18n="cert.ver">Ver certificado</span> <span aria-hidden="true">↗</span>
+             </a> -->
+        <section id="certificacoes" class="section">
+
+            <div class="section-title reveal">
+
+                <span>07</span>
+
+                <div>
+                    <p data-i18n="cert.kicker">Cursos e certificados</p>
+                    <h2 data-i18n="cert.titulo">Certificações</h2>
+                </div>
+
+            </div>
+
+            <ul class="cert-grid reveal">
+
+                <li class="cert-card cert-card-featured">
+                    <span class="cert-badge" aria-hidden="true">EN</span>
+                    <div class="cert-body">
+                        <h3 lang="en">EF SET English Certificate</h3>
+                        <p class="cert-issuer">EF Education First</p>
+                        <span class="cert-tag">C1 Advanced</span>
+                    </div>
                 </li>
-                <li>
-                    <strong>Assistente de Desenvolvimento de Aplicativos Computacionais</strong>
+
+                <li class="cert-card">
+                    <span class="cert-badge" aria-hidden="true">DEV</span>
+                    <div class="cert-body">
+                        <h3 data-i18n="cert.dev">Assistente de Desenvolvimento de Aplicativos Computacionais</h3>
+                        <p class="cert-issuer" data-i18n="cert.senac.emissor">SENAC São Paulo · qualificação do técnico</p>
+                    </div>
                 </li>
-                <li>
-                    <strong>Assistente de Suporte e Manutenção de Computadores</strong>
+
+                <li class="cert-card">
+                    <span class="cert-badge" aria-hidden="true">HW</span>
+                    <div class="cert-body">
+                        <h3 data-i18n="cert.suporte">Assistente de Suporte e Manutenção de Computadores</h3>
+                        <p class="cert-issuer" data-i18n="cert.senac.emissor">SENAC São Paulo · qualificação do técnico</p>
+                    </div>
                 </li>
-                <li>
-                    <strong>Assistente de Operação de Redes de Computadores</strong>
+
+                <li class="cert-card">
+                    <span class="cert-badge" aria-hidden="true">NET</span>
+                    <div class="cert-body">
+                        <h3 data-i18n="cert.redes">Assistente de Operação de Redes de Computadores</h3>
+                        <p class="cert-issuer" data-i18n="cert.senac.emissor">SENAC São Paulo · qualificação do técnico</p>
+                    </div>
                 </li>
+
             </ul>
 
         </section>
@@ -1082,18 +1064,18 @@
 
             <div class="contact-content reveal">
 
-                <span>07</span>
+                <span>08</span>
 
-                <p class="contact-small">
+                <p class="contact-small" data-i18n="contato.kicker">
                     Vamos trabalhar juntos?
                 </p>
 
-                <h2>
+                <h2 data-i18n="contato.titulo">
                     Vamos criar algo
                     <span>incrível.</span>
                 </h2>
 
-                <p>
+                <p data-i18n="contato.texto">
                     Estou aberto a oportunidades na área de
                     desenvolvimento de software e tecnologia.
                 </p>
@@ -1109,7 +1091,7 @@
                             <rect x="3" y="5" width="18" height="14" rx="2.5"/>
                             <path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>
                         </svg>
-                        Entrar em contato
+                        <span data-i18n="contato.botao">Entrar em contato</span>
                         <span aria-hidden="true">→</span>
                     </a>
 
@@ -1160,7 +1142,7 @@
 
     <footer>
 
-        <p>
+        <p data-i18n="rodape">
             Desenvolvido por <strong>Diogo Duo</strong>
         </p>
 
@@ -1174,7 +1156,8 @@
     <!-- IMAGENS DAS GALERIAS
          Lidas pelo script.js quando a galeria abre; o <template> não
          aparece na página nem baixa as imagens antes da hora.
-         Para adicionar uma imagem, copie uma linha <img> e ajuste. -->
+         Para adicionar uma imagem, copie uma linha <img> e ajuste.
+         A legenda em inglês fica no i18n.js (I18N_GALERIA_EN). -->
 
     <template id="galeria-bookit" data-title="BookIt">
         <img src="assets/projetos/bookit/analise.jpg" data-thumb="assets/projetos/bookit/thumbs/analise.jpg" width="1440" height="900"
@@ -1254,7 +1237,7 @@
 
             <span class="gallery-counter" aria-live="polite"></span>
 
-            <button type="button" class="gallery-button gallery-close" data-gallery-close aria-label="Fechar galeria">
+            <button type="button" class="gallery-button gallery-close" data-gallery-close aria-label="Fechar galeria" data-i18n-attr="aria-label:galeria.fechar">
                 <svg class="icon icon-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
 
@@ -1262,13 +1245,13 @@
 
         <div class="gallery-stage">
 
-            <button type="button" class="gallery-button gallery-nav gallery-prev" data-gallery-prev aria-label="Imagem anterior">
+            <button type="button" class="gallery-button gallery-nav gallery-prev" data-gallery-prev aria-label="Imagem anterior" data-i18n-attr="aria-label:galeria.anterior">
                 <svg class="icon icon-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
 
             <img class="gallery-image" alt="">
 
-            <button type="button" class="gallery-button gallery-nav gallery-next" data-gallery-next aria-label="Próxima imagem">
+            <button type="button" class="gallery-button gallery-nav gallery-next" data-gallery-next aria-label="Próxima imagem" data-i18n-attr="aria-label:galeria.proxima">
                 <svg class="icon icon-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
             </button>
 
@@ -1279,7 +1262,7 @@
             <span></span>
         </p>
 
-        <div class="gallery-thumbs" aria-label="Miniaturas"></div>
+        <div class="gallery-thumbs" aria-label="Miniaturas" data-i18n-attr="aria-label:galeria.miniaturas"></div>
 
     </dialog>
 
@@ -1291,6 +1274,8 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 
+    <!-- Idiomas antes do script.js, que usa o I18n -->
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
 
 </body>
