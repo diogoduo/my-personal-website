@@ -1,6 +1,30 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
-import { ClipboardList, Minus, Plus, Search, Trash2 } from "lucide-react";
+import {
+  Bath,
+  Bed,
+  BrickWall,
+  Briefcase,
+  ClipboardList,
+  CookingPot,
+  Droplets,
+  Drill,
+  Gem,
+  LayoutGrid,
+  Minus,
+  Package,
+  PaintBucket,
+  Percent,
+  Phone,
+  Plus,
+  Scissors,
+  Search,
+  Sofa,
+  Sparkles,
+  Trash2,
+  Truck,
+  type LucideIcon,
+} from "lucide-react";
 import "@fontsource/barlow-condensed/600.css";
 import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/barlow/400.css";
@@ -27,6 +51,27 @@ import {
   type Customer,
   type QuoteItem,
 } from "./quote";
+
+// Ícone de cada categoria no menu da loja (o que não estiver aqui usa a grade)
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  Todos: LayoutGrid,
+  Básicos: BrickWall,
+  Acabamento: PaintBucket,
+  Hidráulica: Droplets,
+  Ferramentas: Drill,
+  Cozinha: CookingPot,
+  Dormitório: Bed,
+  Sala: Sofa,
+  Banheiro: Bath,
+  Escritório: Briefcase,
+  Granitos: Gem,
+  Mármores: Sparkles,
+  Quartzos: Sparkles,
+  "Peças prontas": Package,
+};
+
+// Ícones das promessas da Casa Forte (na ordem do data.ts)
+const PROMISE_ICONS: LucideIcon[] = [Truck, Percent, Scissors];
 
 // Um store de orçamento por loja (cada ramo guarda a sua lista)
 const quoteStores: Record<string, DataStore<QuoteItem[]>> = {};
@@ -296,6 +341,11 @@ export default function Catalogo() {
     [store, category, query],
   );
 
+  const pickCategory = (c: string) => {
+    setCategory(c);
+    document.getElementById("produtos")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   if (!store) {
     return (
       <div className="grid min-h-dvh place-items-center p-6 text-center">
@@ -314,69 +364,135 @@ export default function Catalogo() {
     <div style={{ ...store.theme, fontFamily: store.fonts.body } as React.CSSProperties} className="min-h-dvh bg-white text-(--ink)">
       <DemoBar onReset={() => quote.reset()} />
 
-      <header className="sticky top-0 z-30 border-b border-(--line) bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-30 bg-white/95 shadow-[0_1px_0_var(--line)] backdrop-blur">
+        {condensed && (
+          <div className="bg-(--deep) text-white">
+            <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-1.5 text-xs sm:text-sm">
+              <p className="flex items-center gap-2"><Truck className="size-4 text-(--accent)" aria-hidden="true" />{store.promises[0].title}: {store.promises[0].text.toLowerCase()}</p>
+              <p className="hidden items-center gap-2 sm:flex"><Phone className="size-4 text-(--accent)" aria-hidden="true" />(11) 2000-0404 · {store.hours.split(".")[0]}</p>
+            </div>
+          </div>
+        )}
         <div className="mx-auto flex max-w-6xl items-center gap-4 px-5 py-3">
-          <p className={`mr-auto text-2xl leading-none ${condensed ? "font-bold" : ""}`} style={display}>
-            {store.short}
-            <span className="ml-2 align-middle text-xs font-normal text-(--ink)/55" style={{ fontFamily: store.fonts.body }}>
-              {store.kind}
+          <p className={`mr-auto flex items-center gap-2.5 text-2xl leading-none md:mr-0 ${condensed ? "font-bold" : ""}`} style={display}>
+            {condensed && (
+              <span className="grid size-10 place-items-center rounded-lg bg-(--accent) text-white" aria-hidden="true">
+                <BrickWall className="size-5" />
+              </span>
+            )}
+            <span>
+              {store.short}
+              <span className="block text-xs font-normal tracking-wide text-(--ink)/55" style={{ fontFamily: store.fonts.body }}>
+                {store.kind}
+              </span>
             </span>
           </p>
+          <label className="relative mx-auto hidden w-full max-w-md md:block">
+            <span className="sr-only">Buscar produto</span>
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-(--ink)/45" aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => { setQuery(e.target.value); document.getElementById("produtos")?.scrollIntoView({ behavior: "smooth" }); }}
+              placeholder="O que você precisa para a obra?"
+              className="w-full rounded-full border border-(--line) bg-(--soft) py-2.5 pr-4 pl-10 focus:bg-white"
+            />
+          </label>
           <button
             type="button"
             onClick={() => setQuoteOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg bg-(--accent) px-4 py-2.5 text-sm font-semibold text-(--accent-ink) hover:brightness-110"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-(--accent) px-4 py-2.5 text-sm font-semibold text-(--accent-ink) hover:brightness-110"
           >
             <ClipboardList className="size-4" aria-hidden="true" />
             <span className="hidden sm:inline">{store.quoteLabel}</span>
-            <span className="tabular rounded bg-white/20 px-1.5">{items.length}</span>
+            <span className="tabular rounded bg-white/25 px-1.5">{items.length}</span>
           </button>
         </div>
+
+        {/* Menu de categorias, sempre à vista (no celular rola para o lado) */}
+        <nav aria-label="Categorias" className="border-t border-(--line)">
+          <ul className="no-scrollbar mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3 sm:px-5">
+            {["Todos", ...store.categories].map((c) => {
+              const Icon = CATEGORY_ICONS[c] ?? LayoutGrid;
+              return (
+                <li key={c} className="shrink-0">
+                  <button
+                    type="button"
+                    aria-pressed={category === c}
+                    onClick={() => pickCategory(c)}
+                    className="flex items-center gap-2 border-b-[3px] border-transparent px-3 py-3 text-[15px] font-semibold text-(--ink)/70 hover:text-(--ink) aria-pressed:border-(--accent) aria-pressed:text-(--ink)"
+                  >
+                    <Icon className="size-[18px] text-(--accent)" aria-hidden="true" />
+                    {c === "Todos" ? "Todos os produtos" : c}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
       </header>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 md:grid-cols-[1fr_1.1fr] md:py-14">
-        <div>
-          <h1
-            className={`leading-[1.02] tracking-tight ${condensed ? "text-5xl font-bold sm:text-7xl" : "text-4xl sm:text-6xl"}`}
-            style={display}
-          >
-            {store.headline}
-          </h1>
-          <p className="mt-5 max-w-md text-lg text-(--ink)/75">{store.intro}</p>
-          <a href="#produtos" className="mt-7 inline-block rounded-lg bg-(--accent) px-6 py-3.5 font-semibold text-(--accent-ink) hover:brightness-110">
-            Ver produtos
-          </a>
-        </div>
-        <img src={img(store.hero)} alt="" className="aspect-[4/3] w-full rounded-2xl object-cover" />
-      </section>
+      {condensed ? (
+        <section className="relative isolate overflow-hidden bg-(--deep) text-white">
+          <img src={img(store.hero)} alt="" className="absolute inset-0 -z-10 size-full object-cover" />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(17,33,49,0.95)_0%,rgba(17,33,49,0.8)_45%,rgba(17,33,49,0.2)_100%)]" aria-hidden="true" />
+          <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
+            <p className="inline-flex items-center gap-2 rounded bg-(--accent) px-2.5 py-1 text-sm font-semibold">Orçamento em até 1 hora</p>
+            <h1 className="mt-5 max-w-2xl text-5xl leading-[0.98] font-bold tracking-tight sm:text-7xl" style={display}>
+              {store.headline}
+            </h1>
+            <p className="mt-5 max-w-lg text-lg text-white/80">{store.intro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#produtos" className="rounded-lg bg-(--accent) px-6 py-3.5 font-semibold text-white hover:brightness-110">Ver produtos</a>
+              <button type="button" onClick={() => setQuoteOpen(true)} className="rounded-lg border border-white/30 px-6 py-3.5 font-semibold hover:bg-white/10">Montar minha lista</button>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 md:grid-cols-[1fr_1.1fr] md:py-14">
+          <div>
+            <h1 className="text-4xl leading-[1.02] tracking-tight sm:text-6xl" style={display}>
+              {store.headline}
+            </h1>
+            <p className="mt-5 max-w-md text-lg text-(--ink)/75">{store.intro}</p>
+            <a href="#produtos" className="mt-7 inline-block rounded-lg bg-(--accent) px-6 py-3.5 font-semibold text-(--accent-ink) hover:brightness-110">
+              Ver produtos
+            </a>
+          </div>
+          <img src={img(store.hero)} alt="" className="aspect-[4/3] w-full rounded-2xl object-cover" />
+        </section>
+      )}
 
-      <section className="border-y border-(--line) bg-(--soft)" aria-label="Diferenciais">
+      <section className="border-b border-(--line) bg-(--soft)" aria-label="Diferenciais">
         <ul className="mx-auto grid max-w-6xl divide-(--line) px-5 sm:grid-cols-3 sm:divide-x">
-          {store.promises.map((promise) => (
-            <li key={promise.title} className="py-5 sm:px-6 sm:first:pl-0">
-              <p className={`text-xl ${condensed ? "font-bold" : ""}`} style={display}>{promise.title}</p>
-              <p className="mt-1 text-sm text-(--ink)/70">{promise.text}</p>
-            </li>
-          ))}
+          {store.promises.map((promise, i) => {
+            const Icon = condensed ? PROMISE_ICONS[i] : null;
+            return (
+              <li key={promise.title} className="flex items-center gap-4 py-5 sm:px-6 sm:first:pl-0">
+                {Icon && (
+                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white text-(--accent) shadow-sm" aria-hidden="true">
+                    <Icon className="size-6" />
+                  </span>
+                )}
+                <span>
+                  <span className={`block text-xl ${condensed ? "font-bold" : ""}`} style={display}>{promise.title}</span>
+                  <span className="mt-0.5 block text-sm text-(--ink)/70">{promise.text}</span>
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
-      <main id="produtos" className="mx-auto max-w-6xl scroll-mt-16 px-5 py-12">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Categorias">
-            {["Todos", ...store.categories].map((c) => (
-              <button
-                key={c}
-                type="button"
-                aria-pressed={category === c}
-                onClick={() => setCategory(c)}
-                className="shrink-0 rounded-full border border-(--line) px-4 py-2 text-sm font-medium aria-pressed:border-(--accent) aria-pressed:bg-(--accent) aria-pressed:text-(--accent-ink)"
-              >
-                {c}
-              </button>
-            ))}
+      <main id="produtos" className="mx-auto max-w-6xl scroll-mt-40 px-5 py-12">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className={`text-3xl leading-none ${condensed ? "font-bold" : ""}`} style={display}>
+              {category === "Todos" ? "Todos os produtos" : category}
+            </h2>
+            <p className="mt-1.5 text-sm text-(--ink)/60">{plural(list.length, "produto", "produtos")}{query ? ` com “${query}”` : ""}</p>
           </div>
-          <label className="relative block md:w-64">
+          <label className="relative block w-full md:hidden">
             <span className="sr-only">Buscar produto</span>
             <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-(--ink)/45" aria-hidden="true" />
             <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar produto" className="w-full rounded-lg border border-(--line) py-2.5 pr-3 pl-9" />
@@ -387,22 +503,36 @@ export default function Catalogo() {
           <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((product) => (
               <li key={product.id}>
-                <button type="button" onClick={() => setOpen(product)} className="group block w-full text-left">
-                  <div className="relative overflow-hidden rounded-xl bg-(--soft)">
-                    <img src={img(product.photo)} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                <button
+                  type="button"
+                  onClick={() => setOpen(product)}
+                  className={`group block h-full w-full text-left ${condensed ? "overflow-hidden rounded-xl border border-(--line) bg-white transition hover:-translate-y-0.5 hover:border-(--accent) hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)]" : ""}`}
+                >
+                  <div className={`relative overflow-hidden bg-(--soft) ${condensed ? "" : "rounded-xl"}`}>
+                    <img src={img(product.photo)} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                     {product.badge && (
-                      <span className="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-xs font-semibold">{product.badge}</span>
+                      <span className={`absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-semibold ${condensed ? "bg-(--accent) text-white" : "bg-white"}`}>{product.badge}</span>
                     )}
                   </div>
-                  <p className="mt-3 text-sm text-(--ink)/55">{product.category}</p>
-                  <p className={`mt-0.5 text-xl leading-snug group-hover:underline ${condensed ? "font-semibold" : ""}`} style={display}>
-                    {product.name}
-                  </p>
-                  <p className="tabular mt-1.5">
-                    {product.measure.kind === "linear" ? "a partir de " : ""}
-                    <strong>{money(product.price)}</strong>{" "}
-                    <span className="text-sm text-(--ink)/60">{priceUnitLabel(product)}</span>
-                  </p>
+                  <div className={condensed ? "p-4" : ""}>
+                    <p className={`text-sm text-(--ink)/55 ${condensed ? "" : "mt-3"}`}>{product.category}</p>
+                    <p className={`mt-0.5 text-xl leading-snug ${condensed ? "font-semibold" : "group-hover:underline"}`} style={display}>
+                      {product.name}
+                    </p>
+                    <div className="mt-2 flex items-end justify-between gap-3">
+                      <p className="tabular">
+                        {product.measure.kind === "linear" ? "a partir de " : ""}
+                        <strong className={condensed ? "text-xl" : ""}>{money(product.price)}</strong>{" "}
+                        <span className="text-sm text-(--ink)/60">{priceUnitLabel(product)}</span>
+                      </p>
+                      {condensed && (
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-(--accent) px-3 py-2 text-sm font-semibold text-white">
+                          <Plus className="size-4" aria-hidden="true" />
+                          Adicionar
+                        </span>
+                      )}
+                    </div>
+                  </div>
                 </button>
               </li>
             ))}

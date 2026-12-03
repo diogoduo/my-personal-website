@@ -1,13 +1,16 @@
 import { useMemo, useState } from "react";
 import { Link, Route, Routes, useNavigate, useParams, useSearchParams } from "react-router";
-import { CalendarDays, ClipboardList, LayoutDashboard, MessageCircle, Plus, Trash2, UserPlus, Users } from "lucide-react";
+import { BadgeCheck, CalendarDays, ClipboardList, LayoutDashboard, MessageCircle, Plus, Trash2, UserPlus, UserX, Users } from "lucide-react";
 import Modal from "../shared/Modal";
 import WhatsAppPreview from "../shared/WhatsAppPreview";
 import { age, dateFull, dateShort, daysFromToday, matches, money, plural, todayIso } from "../shared/format";
 import { useTitle } from "../shared/hooks";
 import { newId, useStore } from "../shared/store";
 import { lines } from "../shared/whatsapp";
+import "@fontsource-variable/plus-jakarta-sans";
 import Shell from "../sistema/Shell";
+import { ClinicHeroArt, ClinicSidebarArt, ToothIcon } from "../sistema/art";
+import { themeStyle, type ShellTheme } from "../sistema/theme";
 import Agenda from "../sistema/Agenda";
 import AppointmentModal, { type Draft } from "../sistema/AppointmentModal";
 import { byTime, endTime, nextStep, statusInfo, type AppointmentStatus } from "../sistema/appointments";
@@ -27,19 +30,31 @@ import {
 } from "./data";
 import Odontograma from "./Odontograma";
 
-const ACCENT = { accent: "#0f8f8c", accentStrong: "#0b6f6d", accentSoft: "#e3f4f3" };
-const modalStyle = {
-  "--accent": ACCENT.accent,
-  "--accent-strong": ACCENT.accentStrong,
-  "--accent-soft": ACCENT.accentSoft,
-  "--accent-ink": "#fff",
-  "--ink": "#1d2430",
-  "--muted": "#5b6574",
-  "--bg": "#f5f6f8",
-  "--line": "#e3e6eb",
-  "--focus": ACCENT.accent,
-  fontFamily: "'Figtree Variable', system-ui, sans-serif",
-} as React.CSSProperties;
+// Identidade da clínica: tudo puxado para o azul, com o menu em degradê
+const THEME: ShellTheme = {
+  accent: "#1f6fe5",
+  accentStrong: "#1557c0",
+  accentSoft: "#e4eefd",
+  ink: "#0e2240",
+  muted: "#55698a",
+  bg: "#eef4fc",
+  line: "#d9e4f3",
+  card: "#ffffff",
+  radius: "1rem",
+  font: "'Plus Jakarta Sans Variable', system-ui, sans-serif",
+  sidebar: {
+    background: "linear-gradient(180deg, #0b3477 0%, #134fae 55%, #1f6fe5 100%)",
+    ink: "#ffffff",
+    muted: "#bcd3f6",
+    line: "rgba(255, 255, 255, 0.16)",
+    activeBg: "#ffffff",
+    activeInk: "#1557c0",
+    hoverBg: "rgba(255, 255, 255, 0.12)",
+    brandBg: "#ffffff",
+    brandInk: "#1557c0",
+  },
+};
+const modalStyle = themeStyle(THEME);
 
 const budgetTone: Record<BudgetStatus, "amber" | "green" | "red"> = { aberto: "amber", aprovado: "green", recusado: "red" };
 const budgetLabel: Record<BudgetStatus, string> = { aberto: "Aguardando resposta", aprovado: "Aprovado", recusado: "Recusado" };
@@ -70,19 +85,55 @@ function Painel() {
   const approved = state.budgets.filter((b) => b.status === "aprovado" && b.date >= daysFromToday(-30));
   const missed = state.appointments.filter((a) => a.status === "faltou" && a.date >= daysFromToday(-30) && a.date <= today).length;
   const hour = new Date().getHours();
+  const next = todays.find((a) => ["agendada", "confirmada"].includes(a.status));
+  const kpis = [
+    { label: "Consultas hoje", value: todays.length, hint: `${todays.filter((a) => a.status === "confirmada").length} confirmadas`, icon: CalendarDays },
+    { label: "Orçamentos em aberto", value: money(open.reduce((s, b) => s + budgetTotal(b), 0)), hint: plural(open.length, "orçamento", "orçamentos"), icon: ClipboardList },
+    { label: "Aprovados em 30 dias", value: money(approved.reduce((s, b) => s + budgetTotal(b), 0)), hint: plural(approved.length, "tratamento", "tratamentos"), icon: BadgeCheck },
+    { label: "Faltas em 30 dias", value: missed, hint: "Pacientes que não vieram", icon: UserX },
+  ];
 
   return (
     <>
-      <PageHeader
-        title={`${hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite"}, Dra. Camila`}
-        subtitle={`${plural(todays.filter((a) => a.status !== "cancelada").length, "consulta", "consultas")} hoje na clínica.`}
-        actions={<Link to="/odonto/agenda" className={buttonClass()}>Abrir agenda</Link>}
-      />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Consultas hoje" value={todays.length} hint={`${todays.filter((a) => a.status === "confirmada").length} confirmadas`} />
-        <Stat label="Orçamentos em aberto" value={money(open.reduce((s, b) => s + budgetTotal(b), 0))} hint={plural(open.length, "orçamento", "orçamentos")} tone="warn" />
-        <Stat label="Aprovados em 30 dias" value={money(approved.reduce((s, b) => s + budgetTotal(b), 0))} hint={plural(approved.length, "tratamento", "tratamentos")} tone="ok" />
-        <Stat label="Faltas em 30 dias" value={missed} hint="Pacientes que não vieram" />
+      <section className="relative overflow-hidden rounded-[1.5rem] bg-[linear-gradient(120deg,#0b3477_0%,#1557c0_45%,#2f86ff_100%)] px-6 py-7 text-white shadow-[0_20px_50px_-24px_rgba(21,87,192,0.8)] sm:px-8 sm:py-9">
+        <ClinicHeroArt />
+        <div className="relative max-w-xl">
+          <p className="text-sm font-medium text-white/70 capitalize">{new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}</p>
+          <h1 className="mt-1 text-[1.85rem] leading-tight font-extrabold tracking-tight sm:text-4xl">
+            {hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite"}, Dra. Camila
+          </h1>
+          <p className="mt-1.5 text-white/80">{plural(todays.filter((a) => a.status !== "cancelada").length, "consulta", "consultas")} hoje na clínica. Sorrisos em dia.</p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            {next && (
+              <Link to={`/odonto/pacientes/${next.subjectId}`} className="flex items-center gap-3 rounded-2xl bg-white/12 px-4 py-2.5 ring-1 ring-white/25 backdrop-blur-sm hover:bg-white/20">
+                <span className="tabular rounded-lg bg-white px-2 py-1 text-sm font-bold text-[#1557c0]">{next.start}</span>
+                <span className="text-sm leading-tight">
+                  <span className="block text-white/70">Próximo paciente</span>
+                  <span className="font-semibold">{name(next.subjectId)} · {next.kind}</span>
+                </span>
+              </Link>
+            )}
+            <Link to="/odonto/agenda" className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-[15px] font-semibold text-[#1557c0] shadow-sm hover:bg-[#e4eefd]">
+              <CalendarDays className="size-4" aria-hidden="true" />
+              Abrir agenda
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {kpis.map((kpi) => (
+          <div key={kpi.label} className="rounded-(--radius) border border-(--line) bg-(--card) px-5 py-4">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-sm text-(--muted)">{kpi.label}</p>
+              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-(--accent-soft) text-(--accent)">
+                <kpi.icon className="size-[18px]" aria-hidden="true" />
+              </span>
+            </div>
+            <p className="tabular mt-1 text-2xl font-extrabold tracking-tight text-[#0b3477]">{kpi.value}</p>
+            <p className="mt-0.5 text-xs text-(--muted)">{kpi.hint}</p>
+          </div>
+        ))}
       </div>
 
       <div className="mt-6 grid gap-6 *:min-w-0 xl:grid-cols-[1.6fr_1fr]">
@@ -638,7 +689,10 @@ export default function Odonto() {
     <Shell
       brand="Sorriso Pleno"
       brandShort="SP"
-      {...ACCENT}
+      brandIcon={<ToothIcon className="size-5" />}
+      tagline="Clínica odontológica"
+      theme={THEME}
+      sidebarArt={<ClinicSidebarArt />}
       user={{ name: "Dra. Camila Rocha", role: "Dentista responsável" }}
       onReset={() => { odontoStore.reset(); toast("Dados de exemplo restaurados"); }}
       nav={[

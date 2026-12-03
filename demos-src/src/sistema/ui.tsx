@@ -17,9 +17,9 @@ export const buttonClass = (variant: ButtonVariant = "primary", size: "sm" | "md
     "inline-flex items-center justify-center gap-2 rounded-lg font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50",
     size === "sm" ? "px-3 py-1.5 text-sm" : "px-4 py-2.5 text-[15px]",
     variant === "primary" && "bg-(--accent) text-(--accent-ink) hover:bg-(--accent-strong)",
-    variant === "secondary" && "border border-(--line) bg-white text-(--ink) hover:bg-(--bg)",
+    variant === "secondary" && "border border-(--line) bg-(--card) text-(--ink) hover:bg-(--bg)",
     variant === "ghost" && "text-(--ink)/75 hover:bg-(--bg) hover:text-(--ink)",
-    variant === "danger" && "border border-red-200 bg-white text-red-700 hover:bg-red-50",
+    variant === "danger" && "border border-red-200 bg-(--card) text-red-700 hover:bg-red-50",
   );
 
 export const Button = forwardRef<
@@ -49,7 +49,7 @@ export function Card({ title, actions, children, className = "", bodyClass = "p-
   bodyClass?: string;
 }) {
   return (
-    <section className={cx("rounded-xl border border-(--line) bg-white", className)}>
+    <section className={cx("rounded-(--radius) border border-(--line) bg-(--card)", className)}>
       {(title || actions) && (
         <div className="flex items-center justify-between gap-3 border-b border-(--line) px-5 py-3.5">
           {title && <h2 className="font-semibold">{title}</h2>}
@@ -63,7 +63,7 @@ export function Card({ title, actions, children, className = "", bodyClass = "p-
 
 export function Stat({ label, value, hint, tone }: { label: string; value: ReactNode; hint?: ReactNode; tone?: "warn" | "ok" }) {
   return (
-    <div className="rounded-xl border border-(--line) bg-white px-5 py-4">
+    <div className="rounded-(--radius) border border-(--line) bg-(--card) px-5 py-4">
       <p className="text-sm text-(--muted)">{label}</p>
       <p className={cx("tabular mt-1 text-2xl font-bold tracking-tight", tone === "warn" && "text-amber-700", tone === "ok" && "text-emerald-700")}>
         {value}
@@ -127,14 +127,14 @@ export function SearchInput({ value, onChange, placeholder, label }: { value: st
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-lg border border-(--line) bg-white py-2.5 pr-3 pl-9 text-[15px]"
+        className="w-full rounded-lg border border-(--line) bg-(--card) py-2.5 pr-3 pl-9 text-[15px]"
       />
     </label>
   );
 }
 
 export const inputClass =
-  "mt-1 w-full rounded-lg border border-(--line) bg-white px-3 py-2.5 text-[15px] aria-invalid:border-red-500";
+  "mt-1 w-full rounded-lg border border-(--line) bg-(--card) px-3 py-2.5 text-[15px] aria-invalid:border-red-500";
 
 export function Field({ label, error, hint, children, className = "" }: { label: string; error?: string | false; hint?: string; children: ReactNode; className?: string }) {
   return (

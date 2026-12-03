@@ -3,12 +3,18 @@
 export interface Service {
   title: string;
   text: string;
+  /** nome do ícone (ver ICONS em Institucional.tsx) */
+  icon?: string;
+  /** tópicos em destaque dentro da área */
+  items?: string[];
 }
 
 export interface Person {
   name: string;
   role: string;
   bio: string;
+  /** foto (pessoa fictícia, banco de imagens CC0) */
+  photo?: string;
 }
 
 export interface Testimonial {
@@ -41,10 +47,20 @@ export interface Office {
   tagline: string;
   intro: string;
   hero: string;
-  about: { title: string; text: string[]; photo: string };
+  about: {
+    title: string;
+    text: string[];
+    photo: string;
+    /** números grandes embaixo do texto */
+    highlights?: { value: string; label: string }[];
+    /** compromissos em lista, com check */
+    values?: string[];
+  };
   servicesTitle: string;
+  servicesIntro?: string;
   services: Service[];
-  steps: { title: string; text: string }[];
+  /** "when": quando o passo acontece, no rótulo da linha do tempo */
+  steps: { title: string; text: string; when?: string }[];
   stepsTitle: string;
   team: Person[];
   testimonials: Testimonial[];
@@ -58,6 +74,8 @@ export interface Office {
     phone: string;
     email: string;
   };
+  /** mensagem pronta do botão flutuante de WhatsApp */
+  whatsapp: string;
   plans?: Plan[];
   projects?: Project[];
   theme: Record<string, string>;
@@ -77,32 +95,46 @@ export const offices: Record<string, Office> = {
     about: {
       title: "Desde 2009 na Liberdade",
       text: [
-        "O escritório nasceu atendendo comerciantes do bairro e cresceu com eles. Hoje cuidamos de cerca de 300 clientes, entre famílias, profissionais liberais e empresas de até 50 funcionários.",
-        "Cada caso tem um advogado responsável do começo ao fim, com quem você fala direto, sem passar por recepção.",
+        "O Moura Bastos nasceu numa sala de 20 metros na Rua Galvão Bueno, atendendo os comerciantes do bairro: contratos de aluguel, funcionários, cobranças que não chegavam. Os clientes foram indicando parentes, amigos e outros negócios, e o escritório cresceu junto com eles.",
+        "Hoje somos quatro advogados e cuidamos de cerca de 300 clientes, entre famílias, profissionais liberais e empresas de até 50 funcionários. Continuamos no mesmo prédio, agora com três salas e atendimento por vídeo para quem está longe.",
+        "Cada caso tem um advogado responsável do começo ao fim, com quem você fala direto, sem passar por recepção. Antes de assinar qualquer coisa, você recebe por escrito o que vamos fazer, quanto custa e quanto tempo deve levar.",
       ],
       photo: "adv/escritorio.webp",
+      highlights: [
+        { value: "2009", label: "ano da fundação" },
+        { value: "+300", label: "clientes atendidos" },
+        { value: "1 dia", label: "útil para responder" },
+        { value: "87%", label: "dos casos resolvidos em acordo" },
+      ],
+      values: [
+        "Linguagem clara, sem juridiquês",
+        "Honorários combinados por escrito",
+        "Um advogado do início ao fim",
+        "Atualização do processo todo mês",
+      ],
     },
     servicesTitle: "Áreas de atuação",
+    servicesIntro: "Seis áreas, cada uma com um advogado responsável. Se o seu caso for de outra área, indicamos um colega de confiança.",
     services: [
-      { title: "Trabalhista", text: "Reclamações, acordos e defesa de empresas. Cálculo de verbas antes de entrar com a ação." },
-      { title: "Família e sucessões", text: "Divórcio, guarda, pensão e inventário, judicial ou em cartório quando dá." },
-      { title: "Consumidor", text: "Cobranças indevidas, voos cancelados, planos de saúde e produtos com defeito." },
-      { title: "Empresarial", text: "Contratos, abertura de sociedade, cobrança de clientes e consultoria mensal." },
-      { title: "Imobiliário", text: "Compra e venda, locação, despejo e regularização de imóveis." },
-      { title: "Previdenciário", text: "Aposentadoria, revisão de benefício e auxílio-doença negado." },
+      { title: "Trabalhista", icon: "briefcase", text: "Para quem trabalha e para quem contrata. Calculamos as verbas antes de entrar com a ação.", items: ["Rescisão e verbas", "Horas extras", "Acordos", "Defesa de empresas"] },
+      { title: "Família e sucessões", icon: "heart", text: "Casos delicados conduzidos com calma, em cartório sempre que der.", items: ["Divórcio", "Guarda e pensão", "Inventário", "Testamento"] },
+      { title: "Consumidor", icon: "cart", text: "Quando a empresa não resolve pelo SAC, a gente resolve.", items: ["Cobrança indevida", "Voo cancelado", "Plano de saúde", "Produto com defeito"] },
+      { title: "Empresarial", icon: "building", text: "O jurídico do seu negócio, sem precisar contratar um advogado só seu.", items: ["Contratos", "Abertura de sociedade", "Cobrança de clientes", "Consultoria mensal"] },
+      { title: "Imobiliário", icon: "house", text: "Compra, venda e aluguel com tudo conferido antes de assinar.", items: ["Compra e venda", "Locação", "Despejo", "Usucapião e regularização"] },
+      { title: "Previdenciário", icon: "piggy", text: "Planejamento e revisão para receber o benefício certo, no valor certo.", items: ["Aposentadoria", "Revisão de benefício", "Auxílio-doença", "BPC/LOAS"] },
     ],
     stepsTitle: "Como funciona a primeira conversa",
     steps: [
-      { title: "Você conta o caso", text: "Pelo formulário ou WhatsApp, em poucas linhas." },
-      { title: "Respondemos em até 1 dia útil", text: "Com a área certa e o advogado que vai atender." },
-      { title: "Consulta de 40 minutos", text: "Presencial ou por vídeo, com valor combinado antes." },
-      { title: "Proposta por escrito", text: "Honorários, prazos e próximos passos, sem letra miúda." },
+      { when: "Hoje", title: "Você conta o caso", text: "Pelo formulário ou pelo WhatsApp, em poucas linhas. Pode mandar foto de documento." },
+      { when: "Até 1 dia útil", title: "Respondemos", text: "Com a área certa, o advogado que vai atender e os documentos para separar." },
+      { when: "Na mesma semana", title: "Consulta de 40 minutos", text: "Presencial na Liberdade ou por vídeo, com o valor combinado antes." },
+      { when: "Em até 2 dias", title: "Proposta por escrito", text: "Honorários, prazos e próximos passos, sem letra miúda. Você decide com calma." },
     ],
     team: [
-      { name: "Helena Moura", role: "Sócia, família e sucessões", bio: "OAB/SP 000.001 (fictícia). Mediadora certificada." },
-      { name: "Ricardo Bastos", role: "Sócio, trabalhista e empresarial", bio: "OAB/SP 000.002 (fictícia). Professor de pós-graduação." },
-      { name: "Juliana Tavares", role: "Consumidor e imobiliário", bio: "OAB/SP 000.003 (fictícia)." },
-      { name: "Paulo Nakamura", role: "Previdenciário", bio: "OAB/SP 000.004 (fictícia)." },
+      { name: "Helena Moura", role: "Sócia, família e sucessões", bio: "OAB/SP 000.001 (fictícia). Mediadora certificada, 16 anos de advocacia.", photo: "adv/equipe-helena.webp" },
+      { name: "Ricardo Bastos", role: "Sócio, trabalhista e empresarial", bio: "OAB/SP 000.002 (fictícia). Professor de pós-graduação em direito do trabalho.", photo: "adv/equipe-ricardo.webp" },
+      { name: "Juliana Tavares", role: "Consumidor e imobiliário", bio: "OAB/SP 000.003 (fictícia). Especialista em direito imobiliário.", photo: "adv/equipe-juliana.webp" },
+      { name: "Paulo Nascimento", role: "Previdenciário", bio: "OAB/SP 000.004 (fictícia). Ex-servidor do INSS, conhece o processo por dentro.", photo: "adv/equipe-paulo.webp" },
     ],
     testimonials: [
       { quote: "O inventário da minha mãe parecia que ia levar anos. Fizeram em cartório e terminou em quatro meses.", author: "Márcia R.", context: "Inventário extrajudicial" },
@@ -123,6 +155,7 @@ export const offices: Record<string, Office> = {
       phone: "(11) 3000-0101",
       email: "contato@mourabastos.exemplo",
     },
+    whatsapp: "Olá! Vim pelo site e gostaria de falar com um advogado sobre o meu caso.",
     theme: {
       "--accent": "#14233c",
       "--accent-ink": "#ffffff",
@@ -154,12 +187,12 @@ export const offices: Record<string, Office> = {
     },
     servicesTitle: "O que fazemos",
     services: [
-      { title: "Abertura de empresa", text: "CNPJ, contrato social, alvará e inscrições, em até 15 dias úteis." },
-      { title: "Troca de contador", text: "Cuidamos da transição e conferimos o que ficou para trás, sem custo extra." },
-      { title: "Impostos e Simples Nacional", text: "Guias no prazo e escolha do regime que paga menos imposto." },
-      { title: "Folha de pagamento", text: "Admissão, férias, 13º, eSocial e rescisão." },
-      { title: "MEI", text: "Declaração anual, guias mensais e aviso quando passar do limite." },
-      { title: "Imposto de renda", text: "Declaração de pessoa física para sócios e família." },
+      { title: "Abertura de empresa", icon: "building", text: "CNPJ, contrato social, alvará e inscrições, em até 15 dias úteis." },
+      { title: "Troca de contador", icon: "handshake", text: "Cuidamos da transição e conferimos o que ficou para trás, sem custo extra." },
+      { title: "Impostos e Simples Nacional", icon: "calculator", text: "Guias no prazo e escolha do regime que paga menos imposto." },
+      { title: "Folha de pagamento", icon: "users", text: "Admissão, férias, 13º, eSocial e rescisão." },
+      { title: "MEI", icon: "store", text: "Declaração anual, guias mensais e aviso quando passar do limite." },
+      { title: "Imposto de renda", icon: "receipt", text: "Declaração de pessoa física para sócios e família." },
     ],
     stepsTitle: "Como é a troca de contador",
     steps: [
@@ -192,6 +225,7 @@ export const offices: Record<string, Office> = {
       phone: "(11) 3000-0202",
       email: "ola@apicecontabil.exemplo",
     },
+    whatsapp: "Olá! Vim pelo site e quero falar com um contador.",
     plans: [
       { name: "MEI", forWhom: "Microempreendedor individual", base: 89, perEmployee: 45, includes: ["Guias mensais", "Declaração anual", "Aviso de limite"] },
       { name: "Serviços", forWhom: "Simples Nacional, prestação de serviço", base: 390, perEmployee: 45, includes: ["Impostos e guias", "Pró-labore", "Resumo mensal", "Contador no WhatsApp"] },
@@ -228,10 +262,10 @@ export const offices: Record<string, Office> = {
     },
     servicesTitle: "Serviços",
     services: [
-      { title: "Projeto residencial", text: "Casas novas e reformas completas, com aprovação na prefeitura." },
-      { title: "Interiores", text: "Apartamentos, marcenaria, iluminação e escolha de cada acabamento." },
-      { title: "Comercial", text: "Lojas, cafés e consultórios pensados para a marca e para o fluxo de pessoas." },
-      { title: "Acompanhamento de obra", text: "Visitas semanais, compatibilização e controle de custos." },
+      { title: "Projeto residencial", icon: "house", text: "Casas novas e reformas completas, com aprovação na prefeitura." },
+      { title: "Interiores", icon: "sofa", text: "Apartamentos, marcenaria, iluminação e escolha de cada acabamento." },
+      { title: "Comercial", icon: "store", text: "Lojas, cafés e consultórios pensados para a marca e para o fluxo de pessoas." },
+      { title: "Acompanhamento de obra", icon: "ruler", text: "Visitas semanais, compatibilização e controle de custos." },
     ],
     stepsTitle: "Como trabalhamos",
     steps: [
@@ -263,6 +297,7 @@ export const offices: Record<string, Office> = {
       phone: "(11) 3000-0303",
       email: "estudio@traco.exemplo",
     },
+    whatsapp: "Olá! Vim pelo site e quero conversar sobre um projeto.",
     projects: [
       { title: "Casa Pátio", kind: "Residencial", place: "Cotia, SP", year: 2025, area: "280 m²", photo: "arq/casa.webp" },
       { title: "Apartamento Higienópolis", kind: "Interiores", place: "São Paulo, SP", year: 2025, area: "140 m²", photo: "arq/sala.webp" },

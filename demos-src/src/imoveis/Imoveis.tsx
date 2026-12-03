@@ -1,19 +1,24 @@
 import { useMemo, useState } from "react";
 import { Link, NavLink, Route, Routes, useNavigate, useParams, useSearchParams } from "react-router";
 import {
+  ArrowRight,
   Bath,
   BedDouble,
+  CalendarCheck,
   Car,
   ChevronLeft,
   ChevronRight,
   Heart,
+  KeyRound,
   MapPin,
   Maximize2,
   MessageCircle,
   Ruler,
   Search,
   SlidersHorizontal,
+  Sparkles,
 } from "lucide-react";
+import "@fontsource-variable/fraunces";
 import "@fontsource-variable/manrope";
 import DemoBar from "../shared/DemoBar";
 import Modal from "../shared/Modal";
@@ -87,7 +92,7 @@ function Specs({ p, compact = false }: { p: Property; compact?: boolean }) {
   );
 }
 
-function PropertyCard({ p }: { p: Property }) {
+function PropertyCard({ p, large = false }: { p: Property; large?: boolean }) {
   return (
     <article className="group relative">
       <Link to={`/imoveis/${p.id}`} className="block">
@@ -96,7 +101,7 @@ function PropertyCard({ p }: { p: Property }) {
             src={img(p.photos[0])}
             alt=""
             loading="lazy"
-            className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${large ? "aspect-[4/3] lg:aspect-[11/10]" : "aspect-[4/3]"}`}
           />
           <span className="absolute top-3 left-3 rounded-full bg-(--ink)/80 px-3 py-1 text-xs font-semibold text-white">
             {p.purpose === "venda" ? "Venda" : "Aluguel"}
@@ -105,7 +110,7 @@ function PropertyCard({ p }: { p: Property }) {
         <p className="mt-3 text-sm text-(--ink)/60">
           {p.type} em {p.district}
         </p>
-        <h3 className="mt-0.5 line-clamp-2 font-semibold leading-snug group-hover:text-(--petrol)">{p.title}</h3>
+        <h3 className={`mt-0.5 line-clamp-2 leading-snug font-semibold group-hover:text-(--petrol) ${large ? "text-2xl" : ""}`}>{p.title}</h3>
         <p className="tabular mt-2 text-xl font-extrabold tracking-tight">{priceLabel(p)}</p>
         <div className="mt-2">
           <Specs p={p} compact />
@@ -180,59 +185,138 @@ function SearchBar({ initialPurpose = "venda" as Purpose }) {
 function Home() {
   useTitle("Alameda Imóveis | Moema e região");
   const [ownerOpen, setOwnerOpen] = useState(false);
-  const recent = [...properties].sort((a, b) => a.listedDaysAgo - b.listedDaysAgo).slice(0, 6);
+  const recent = [...properties].sort((a, b) => a.listedDaysAgo - b.listedDaysAgo).slice(0, 5);
+  const featured = properties.find((p) => p.id === "casa-granja") ?? properties[0];
+  const serif = { fontFamily: "'Fraunces Variable', Georgia, serif" };
+  const districtTiles = districts.map((d) => {
+    const list = properties.filter((p) => p.district === d);
+    return { name: d, count: list.length, photo: list[0].photos[0], from: Math.min(...list.map((p) => p.price)), rent: list.every((p) => p.purpose === "aluguel") };
+  });
 
   return (
     <>
-      <section className="relative">
-        <img src={img("imoveis/capa.webp")} alt="" className="absolute inset-0 h-full w-full object-cover" />
-        {/* escurece mais à esquerda, onde fica o texto */}
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,46,54,.92)_0%,rgba(8,46,54,.7)_45%,rgba(8,46,54,.25)_100%)]" />
-        <div className="relative mx-auto max-w-6xl px-5 pt-24 pb-10 text-white sm:pt-36">
-          <h1 className="max-w-2xl text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-6xl">
-            Casa nova em São Paulo, sem rodar a cidade inteira.
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-white/85">
-            A gente conhece cada rua da zona sul e oeste. Diga o que procura e a visita sai na
-            mesma semana.
-          </p>
-          <div className="mt-8 max-w-3xl text-(--ink)">
+      {/* Capa: texto à esquerda, mosaico de fotos à direita e a busca por cima das duas */}
+      {/* Sem overflow-hidden na seção: a busca sai metade para fora da capa. Só o brilho do fundo é cortado. */}
+      <section className="relative bg-[#f4efe6]">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="absolute -top-32 -left-32 size-96 rounded-full bg-(--petrol)/8 blur-3xl" />
+        </div>
+        {/* pb-36 no celular: a busca empilhada é mais alta e a metade dela não pode cobrir os números */}
+        <div className="relative mx-auto grid max-w-6xl gap-10 px-5 pt-12 pb-36 sm:pb-28 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:pt-16 lg:pb-32">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full border border-(--brass)/40 bg-white/60 px-3 py-1 text-sm font-semibold text-(--brass)">
+              <Sparkles className="size-4" aria-hidden="true" />
+              Imobiliária de bairro, desde 2011
+            </p>
+            <h1 className="mt-5 text-[2.75rem] leading-[1.02] tracking-tight text-(--petrol-dark) sm:text-[4.1rem]" style={{ ...serif, fontWeight: 600 }}>
+              Casa nova em São Paulo, <em className="text-(--brass)">sem rodar</em> a cidade inteira.
+            </h1>
+            <p className="mt-5 max-w-lg text-lg text-(--ink)/70">
+              A gente conhece cada rua da zona sul e oeste. Diga o que procura e a visita sai na mesma semana.
+            </p>
+            <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+              {[
+                [String(properties.length), "imóveis selecionados"],
+                [String(districts.length), "bairros atendidos"],
+                ["3 dias", "até a primeira visita"],
+              ].map(([value, label]) => (
+                <div key={label} className="flex flex-col-reverse">
+                  <dt className="text-sm text-(--ink)/60">{label}</dt>
+                  <dd className="text-3xl text-(--petrol)" style={{ ...serif, fontWeight: 600 }}>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="relative hidden h-[30rem] lg:block" aria-hidden="true">
+            <img src={img("imoveis/capa.webp")} alt="" className="absolute top-0 right-0 h-[78%] w-[72%] rounded-[2rem] object-cover shadow-2xl" />
+            <img src={img(featured.photos[0])} alt="" className="absolute bottom-0 left-0 h-[52%] w-[48%] rounded-[1.5rem] border-[6px] border-[#f4efe6] object-cover shadow-xl" />
+            <div className="absolute right-6 bottom-6 w-60 rounded-2xl bg-white p-4 shadow-xl">
+              <p className="text-xs font-semibold tracking-wide text-(--brass) uppercase">Destaque da semana</p>
+              <p className="mt-1 leading-snug font-bold">{featured.type} em {featured.district}</p>
+              <p className="tabular mt-1 text-xl font-extrabold text-(--petrol)">{priceLabel(featured)}</p>
+            </div>
+          </div>
+        </div>
+        <div className="absolute inset-x-0 bottom-0 translate-y-1/2 px-5">
+          <div className="mx-auto max-w-4xl">
             <SearchBar />
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-14" aria-labelledby="recentes">
+      {/* Destaque grande */}
+      <section className="mx-auto mt-40 max-w-6xl px-5 sm:mt-28" aria-labelledby="destaque">
+        <div className="grid overflow-hidden rounded-[2rem] bg-(--petrol-dark) text-white lg:grid-cols-[1.25fr_1fr]">
+          <div className="grid grid-cols-3 grid-rows-2 gap-1.5 p-1.5">
+            <img src={img(featured.photos[0])} alt="" loading="lazy" className="col-span-3 row-span-1 h-full min-h-56 w-full rounded-t-[1.6rem] object-cover lg:col-span-2 lg:row-span-2 lg:rounded-l-[1.6rem] lg:rounded-tr-none" />
+            {featured.photos.slice(1, 3).map((photo, i) => (
+              <img key={photo} src={img(photo)} alt="" loading="lazy" className={`h-full min-h-32 w-full object-cover ${i === 0 ? "col-span-1 lg:rounded-tr-[1.6rem]" : "col-span-2 lg:col-span-1"}`} />
+            ))}
+          </div>
+          <div className="flex flex-col justify-center p-7 sm:p-10">
+            <p className="text-sm font-semibold tracking-[0.2em] text-(--brass) uppercase">Destaque da semana</p>
+            <h2 id="destaque" className="mt-3 text-3xl leading-tight sm:text-4xl" style={{ ...serif, fontWeight: 600 }}>{featured.title}</h2>
+            <p className="mt-2 flex items-center gap-1.5 text-white/70"><MapPin className="size-4" aria-hidden="true" />{featured.district}, {featured.city}</p>
+            <p className="mt-4 line-clamp-3 text-white/80">{featured.description}</p>
+            <div className="mt-5 [&_li]:text-white/85 [&_svg]:text-(--brass)">
+              <Specs p={featured} />
+            </div>
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <p className="tabular text-3xl font-extrabold">{priceLabel(featured)}</p>
+              <Link to={`/imoveis/${featured.id}`} className="inline-flex items-center gap-2 rounded-xl bg-(--brass) px-5 py-3 font-semibold text-white hover:brightness-95">
+                Ver o imóvel
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Recentes em mosaico: o primeiro ocupa dois espaços */}
+      <section className="mx-auto max-w-6xl px-5 py-16" aria-labelledby="recentes">
         <div className="flex items-end justify-between gap-4">
-          <h2 id="recentes" className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-            Chegaram esta semana
-          </h2>
-          <Link to="/imoveis/busca" className="shrink-0 font-semibold text-(--petrol) hover:underline">
+          <div>
+            <p className="text-sm font-semibold tracking-[0.2em] text-(--brass) uppercase">Novidades</p>
+            <h2 id="recentes" className="mt-1 text-3xl tracking-tight sm:text-4xl" style={{ ...serif, fontWeight: 600 }}>
+              Chegaram esta semana
+            </h2>
+          </div>
+          <Link to="/imoveis/busca" className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-(--petrol) hover:underline">
             Ver todos os {properties.length}
+            <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
-        <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {recent.map((p) => (
-            <PropertyCard key={p.id} p={p} />
+        <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {recent.map((p, i) => (
+            <div key={p.id} className={i === 0 ? "sm:col-span-2 lg:row-span-2" : ""}>
+              <PropertyCard p={p} large={i === 0} />
+            </div>
           ))}
         </div>
       </section>
 
+      {/* Bairros em fotos */}
       <section className="bg-(--mist)" aria-labelledby="bairros">
-        <div className="mx-auto max-w-6xl px-5 py-14">
-          <h2 id="bairros" className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-            Bairros onde trabalhamos
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <p className="text-sm font-semibold tracking-[0.2em] text-(--brass) uppercase">Onde estamos</p>
+          <h2 id="bairros" className="mt-1 text-3xl tracking-tight sm:text-4xl" style={{ ...serif, fontWeight: 600 }}>
+            Explore por bairro
           </h2>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {districts.map((d) => (
-              <li key={d}>
+          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {districtTiles.map((d, i) => (
+              <li key={d.name} className={i === 0 ? "col-span-2 row-span-2" : ""}>
                 <Link
-                  to={`/imoveis/busca?bairro=${encodeURIComponent(d)}`}
-                  className="inline-block rounded-full border border-(--line) bg-white px-4 py-2 font-medium hover:border-(--petrol) hover:text-(--petrol)"
+                  to={`/imoveis/busca?bairro=${encodeURIComponent(d.name)}`}
+                  className="group relative block h-full min-h-40 overflow-hidden rounded-2xl"
                 >
-                  {d}
-                  <span className="ml-2 text-sm text-(--ink)/50">
-                    {properties.filter((p) => p.district === d).length}
+                  <img src={img(d.photo)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-(--petrol-dark)/90 via-(--petrol-dark)/20 to-transparent" aria-hidden="true" />
+                  <span className="absolute inset-x-0 bottom-0 p-4 text-white">
+                    <span className={`block leading-tight ${i === 0 ? "text-3xl" : "text-xl"}`} style={{ ...serif, fontWeight: 600 }}>{d.name}</span>
+                    <span className="text-sm text-white/80">
+                      {plural(d.count, "imóvel", "imóveis")} · {d.rent ? "aluguel" : `a partir de ${moneyShort(d.from)}`}
+                    </span>
                   </span>
                 </Link>
               </li>
@@ -241,20 +325,45 @@ function Home() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-[1fr_auto] md:items-center">
-        <div>
-          <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Quer vender ou alugar o seu?</h2>
-          <p className="mt-2 max-w-xl text-lg text-(--ink)/75">
-            Avaliamos o imóvel sem custo, fazemos as fotos e cuidamos das visitas e da documentação.
-          </p>
+      {/* Como funciona */}
+      <section className="mx-auto max-w-6xl px-5 py-16" aria-labelledby="como">
+        <h2 id="como" className="text-3xl tracking-tight sm:text-4xl" style={{ ...serif, fontWeight: 600 }}>Do primeiro clique às chaves</h2>
+        <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          {[
+            { icon: Search, title: "Você escolhe", text: "Filtre por bairro, quartos e vagas e salve os favoritos." },
+            { icon: CalendarCheck, title: "A gente leva", text: "Visita marcada pelo WhatsApp, com o corretor que conhece a rua." },
+            { icon: KeyRound, title: "Chaves na mão", text: "Cuidamos da proposta, da documentação e do financiamento." },
+          ].map((step, i) => (
+            <li key={step.title} className="relative rounded-2xl border border-(--line) p-6">
+              <span className="absolute top-5 right-6 text-5xl text-(--ink)/8" style={{ ...serif, fontWeight: 700 }} aria-hidden="true">{i + 1}</span>
+              <span className="grid size-12 place-items-center rounded-xl bg-(--petrol) text-white" aria-hidden="true">
+                <step.icon className="size-6" />
+              </span>
+              <p className="mt-5 text-lg font-bold">{step.title}</p>
+              <p className="mt-1 text-(--ink)/70">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pb-6">
+        <div className="relative overflow-hidden rounded-[2rem] bg-(--petrol) text-white">
+          <img src={img(properties[properties.length - 1].photos[0])} alt="" className="absolute inset-y-0 right-0 hidden h-full w-1/2 object-cover opacity-40 md:block" />
+          <div className="absolute inset-y-0 right-0 hidden w-1/2 bg-gradient-to-r from-(--petrol) to-transparent md:block" aria-hidden="true" />
+          <div className="relative max-w-xl p-8 sm:p-12">
+            <h2 className="text-3xl leading-tight sm:text-4xl" style={{ ...serif, fontWeight: 600 }}>Quer vender ou alugar o seu?</h2>
+            <p className="mt-3 text-lg text-white/80">
+              Avaliamos o imóvel sem custo, fazemos as fotos e cuidamos das visitas e da documentação.
+            </p>
+            <button
+              type="button"
+              onClick={() => setOwnerOpen(true)}
+              className="mt-7 rounded-xl bg-(--brass) px-6 py-3.5 font-semibold text-white hover:brightness-95"
+            >
+              Pedir uma avaliação
+            </button>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={() => setOwnerOpen(true)}
-          className="rounded-xl bg-(--brass) px-6 py-3.5 font-semibold text-white hover:brightness-95"
-        >
-          Pedir uma avaliação
-        </button>
       </section>
 
       <OwnerForm open={ownerOpen} onClose={() => setOwnerOpen(false)} />

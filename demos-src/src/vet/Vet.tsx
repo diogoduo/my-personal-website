@@ -1,17 +1,21 @@
 import { useMemo, useState } from "react";
 import { Link, Route, Routes, useNavigate, useParams } from "react-router";
-import { CalendarDays, Cat, Dog, LayoutDashboard, MessageCircle, PawPrint, Plus, Stethoscope, Syringe } from "lucide-react";
+import { Bell, CalendarDays, Cat, Dog, LayoutDashboard, MessageCircle, PawPrint, Plus, Stethoscope, Syringe } from "lucide-react";
 import Modal from "../shared/Modal";
 import WhatsAppPreview from "../shared/WhatsAppPreview";
 import { age, dateFull, dateShort, diffDays, matches, number, plural, todayIso } from "../shared/format";
 import { useTitle } from "../shared/hooks";
 import { newId, useStore } from "../shared/store";
 import { lines } from "../shared/whatsapp";
+import "@fontsource-variable/bricolage-grotesque";
 import Shell from "../sistema/Shell";
+import { NatureHeroArt, NatureSidebarArt } from "../sistema/art";
+import { themeStyle, type ShellTheme } from "../sistema/theme";
+import { img } from "../shared/img";
 import Agenda from "../sistema/Agenda";
 import AppointmentModal, { type Draft } from "../sistema/AppointmentModal";
 import { byTime, endTime, nextStep, statusInfo, type AppointmentStatus } from "../sistema/appointments";
-import { Badge, Button, Card, EmptyState, Field, PageHeader, SearchInput, Stat, Tabs, TableWrap, buttonClass, cx, inputClass, tdClass, thClass, toast } from "../sistema/ui";
+import { Badge, Button, Card, EmptyState, Field, PageHeader, SearchInput, Tabs, TableWrap, buttonClass, cx, inputClass, tdClass, thClass, toast } from "../sistema/ui";
 import {
   addDays,
   appointmentKinds,
@@ -27,19 +31,31 @@ import {
   type VaccineState,
 } from "./data";
 
-const ACCENT = { accent: "#2e7d4f", accentStrong: "#22603c", accentSoft: "#e5f2ea" };
-const modalStyle = {
-  "--accent": ACCENT.accent,
-  "--accent-strong": ACCENT.accentStrong,
-  "--accent-soft": ACCENT.accentSoft,
-  "--accent-ink": "#fff",
-  "--ink": "#1d2430",
-  "--muted": "#5b6574",
-  "--bg": "#f5f6f8",
-  "--line": "#e3e6eb",
-  "--focus": ACCENT.accent,
-  fontFamily: "'Figtree Variable', system-ui, sans-serif",
-} as React.CSSProperties;
+// Identidade da clínica: verde de natureza, fundo creme e cantos bem redondos
+const THEME: ShellTheme = {
+  accent: "#3d7f45",
+  accentStrong: "#2c6234",
+  accentSoft: "#e7f1e1",
+  ink: "#20301f",
+  muted: "#66705e",
+  bg: "#f4f1e8",
+  line: "#e2dccb",
+  card: "#fffdf8",
+  radius: "1.25rem",
+  font: "'Bricolage Grotesque Variable', system-ui, sans-serif",
+  sidebar: {
+    background: "#1f3b2a",
+    ink: "#f4f1e8",
+    muted: "#a9c2a4",
+    line: "rgba(244, 241, 232, 0.14)",
+    activeBg: "#c8e17f",
+    activeInk: "#1f3b2a",
+    hoverBg: "rgba(244, 241, 232, 0.08)",
+    brandBg: "#c8e17f",
+    brandInk: "#1f3b2a",
+  },
+};
+const modalStyle = themeStyle(THEME);
 
 const vaccineBadge: Record<VaccineState, { label: string; tone: "green" | "amber" | "red" }> = {
   em_dia: { label: "Em dia", tone: "green" },
@@ -90,19 +106,56 @@ function Painel() {
   const due = latestVaccines(state.vaccines).filter((v) => vaccineState(v) !== "em_dia").sort((a, b) => a.next.localeCompare(b.next));
   const petOf = (id: string) => state.pets.find((p) => p.id === id)!;
   const tutorOf = (pet: Pet) => state.tutors.find((t) => t.id === pet.tutorId)!;
+  const next = todays.find((a) => ["agendada", "confirmada"].includes(a.status));
 
   return (
     <>
-      <PageHeader
-        title="Bom atendimento, Dra. Renata"
-        subtitle={`${plural(todays.length, "atendimento", "atendimentos")} na agenda de hoje.`}
-        actions={<Link to="/vet/agenda" className={buttonClass()}>Abrir agenda</Link>}
-      />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Atendimentos hoje" value={todays.length} hint={`${todays.filter((a) => a.status === "atendida").length} concluídos`} />
-        <Stat label="Pacientes" value={state.pets.length} hint={`${plural(state.tutors.length, "tutor", "tutores")}`} />
-        <Stat label="Vacinas atrasadas" value={due.filter((v) => vaccineState(v) === "atrasada").length} tone="warn" hint="Avise o tutor" />
-        <Stat label="Vencem em 30 dias" value={due.filter((v) => vaccineState(v) === "vence_logo").length} hint="Lembretes para enviar" />
+      <section className="relative overflow-hidden rounded-[1.75rem] bg-[#1f3b2a] text-[#f4f1e8] sm:grid sm:grid-cols-[1.15fr_1fr]">
+        <NatureHeroArt />
+        <div className="relative px-6 py-7 sm:px-8 sm:py-9">
+          <p className="inline-flex items-center gap-2 rounded-full bg-[#c8e17f] px-3 py-1 text-xs font-bold text-[#1f3b2a]">
+            <PawPrint className="size-3.5" aria-hidden="true" />
+            Cuidamos de quem você ama
+          </p>
+          <h1 className="mt-4 text-[1.85rem] leading-[1.1] font-extrabold tracking-tight sm:text-4xl">Bom atendimento, Dra. Renata</h1>
+          <p className="mt-2 text-[#c9d8c3]">{plural(todays.length, "atendimento", "atendimentos")} na agenda de hoje, {plural(todays.filter((a) => a.status === "atendida").length, "já concluído", "já concluídos")}.</p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link to="/vet/agenda" className="inline-flex items-center gap-2 rounded-full bg-[#c8e17f] px-5 py-2.5 text-[15px] font-bold text-[#1f3b2a] hover:bg-[#d6ec95]">
+              <CalendarDays className="size-4" aria-hidden="true" />
+              Abrir agenda
+            </Link>
+            {next && (
+              <Link to={`/vet/pacientes/${next.subjectId}`} className="inline-flex items-center gap-2.5 rounded-full bg-white/10 py-1.5 pr-4 pl-1.5 text-sm ring-1 ring-white/15 hover:bg-white/15">
+                <span className="grid size-8 place-items-center rounded-full bg-[#f4f1e8] text-[#1f3b2a]"><PetIcon species={petOf(next.subjectId).species} className="size-4" /></span>
+                <span><span className="text-[#c9d8c3]">Próximo:</span> <strong>{petOf(next.subjectId).name}</strong> às {next.start}</span>
+              </Link>
+            )}
+          </div>
+        </div>
+        <div className="relative hidden sm:block">
+          <img src={img("vet/capa.webp")} alt="" className="absolute inset-0 size-full object-cover" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,#1f3b2a_0%,rgba(31,59,42,0.25)_35%,transparent_70%)]" />
+        </div>
+      </section>
+
+      <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[
+          { label: "Atendimentos hoje", value: todays.length, hint: `${todays.filter((a) => a.status === "atendida").length} concluídos`, icon: Stethoscope, tint: "bg-[#e7f1e1] text-[#2c6234]" },
+          { label: "Pacientes", value: state.pets.length, hint: plural(state.tutors.length, "tutor", "tutores"), icon: PawPrint, tint: "bg-[#f6ead2] text-[#8a5a12]" },
+          { label: "Vacinas atrasadas", value: due.filter((v) => vaccineState(v) === "atrasada").length, hint: "Avise o tutor", icon: Syringe, tint: "bg-[#fbe3da] text-[#a23a1c]" },
+          { label: "Vencem em 30 dias", value: due.filter((v) => vaccineState(v) === "vence_logo").length, hint: "Lembretes para enviar", icon: Bell, tint: "bg-[#ece6f6] text-[#5b3f91]" },
+        ].map((kpi) => (
+          <div key={kpi.label} className="flex items-center gap-4 rounded-(--radius) border border-(--line) bg-(--card) px-4 py-4">
+            <span className={cx("grid size-12 shrink-0 place-items-center rounded-2xl", kpi.tint)}>
+              <kpi.icon className="size-5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm leading-tight text-(--muted)">{kpi.label}</p>
+              <p className="tabular text-2xl font-extrabold tracking-tight">{kpi.value}</p>
+              <p className="truncate text-xs text-(--muted)">{kpi.hint}</p>
+            </div>
+          </div>
+        ))}
       </div>
 
       <div className="mt-6 grid gap-6 *:min-w-0 xl:grid-cols-[1.5fr_1fr]">
@@ -622,7 +675,10 @@ export default function Vet() {
     <Shell
       brand="Patas & Pelos"
       brandShort="PP"
-      {...ACCENT}
+      brandIcon={<PawPrint className="size-5" />}
+      tagline="Clínica veterinária"
+      theme={THEME}
+      sidebarArt={<NatureSidebarArt />}
       user={{ name: "Dra. Renata Lopes", role: "Médica-veterinária" }}
       onReset={() => { vetStore.reset(); toast("Dados de exemplo restaurados"); }}
       nav={[

@@ -40,7 +40,12 @@ export default function ModelViewer({
   }, [onArSupport]);
 
   const flags: Record<string, string> = {};
-  if (interactive) flags["camera-controls"] = "";
+  if (interactive) {
+    flags["camera-controls"] = "";
+    flags["disable-pan"] = "";
+    // No celular o dedo na vertical ainda rola a página
+    flags["touch-action"] = "pan-y";
+  }
   if (!reduce) flags["auto-rotate"] = "";
   if (ar) {
     flags.ar = "";
@@ -65,6 +70,10 @@ export default function ModelViewer({
         exposure="1.05"
         environment-image="neutral"
         camera-orbit="30deg 62deg auto"
+        // Só por cima do prato: a câmera gira em volta (360°) e sobe e
+        // desce de 0° (vista de cima) a 80° (quase de lado), nunca por baixo
+        min-camera-orbit="auto 0deg auto"
+        max-camera-orbit="auto 80deg auto"
         interaction-prompt="none"
         rotation-per-second="18deg"
         auto-rotate-delay="0"

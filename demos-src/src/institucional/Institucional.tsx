@@ -1,17 +1,61 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router";
-import { Check, Clock, Mail, MapPin, Menu, MessageCircle, Phone, Plus } from "lucide-react";
+import {
+  Briefcase,
+  Building2,
+  Calculator,
+  Check,
+  Clock,
+  Handshake,
+  HeartHandshake,
+  House,
+  Mail,
+  MapPin,
+  Menu,
+  MessageCircle,
+  Phone,
+  PiggyBank,
+  Plus,
+  Quote,
+  Receipt,
+  Ruler,
+  ShieldCheck,
+  ShoppingCart,
+  Sofa,
+  Store,
+  Users,
+  Video,
+  type LucideIcon,
+} from "lucide-react";
 import "@fontsource-variable/cormorant-garamond";
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/space-grotesk";
 import DemoBar from "../shared/DemoBar";
 import Modal from "../shared/Modal";
+import WhatsAppIcon from "../shared/WhatsAppIcon";
 import WhatsAppPreview from "../shared/WhatsAppPreview";
 import { initials, money } from "../shared/format";
 import { useThemeColor, useTitle } from "../shared/hooks";
 import { img } from "../shared/img";
 import { lines } from "../shared/whatsapp";
 import { offices, type Office, type Project } from "./data";
+
+// Ícones das áreas de atuação (o nome vem do data.ts)
+const ICONS: Record<string, LucideIcon> = {
+  briefcase: Briefcase,
+  heart: HeartHandshake,
+  cart: ShoppingCart,
+  building: Building2,
+  house: House,
+  piggy: PiggyBank,
+  handshake: Handshake,
+  calculator: Calculator,
+  users: Users,
+  store: Store,
+  receipt: Receipt,
+  sofa: Sofa,
+  ruler: Ruler,
+};
 
 // Rolagem até a seção sem mexer no # (o # é das rotas)
 const scrollTo = (id: string) => (event: React.MouseEvent) => {
@@ -222,6 +266,7 @@ export default function Institucional() {
   useTitle(office ? office.name : "Site institucional");
   useThemeColor(office?.theme["--accent"] ?? "#ffffff");
   const [menu, setMenu] = useState(false);
+  const [whats, setWhats] = useState(false);
 
   if (!office) {
     return (
@@ -297,37 +342,103 @@ export default function Institucional() {
             <p className="text-lg text-(--ink)/75">{office.intro}</p>
           </div>
         </section>
+      ) : legal ? (
+        <section className="relative overflow-hidden bg-(--accent) text-white">
+          {/* Círculos dourados ao fundo */}
+          <div className="pointer-events-none absolute -top-40 -right-40 size-[34rem] rounded-full border border-(--gold)/25" aria-hidden="true" />
+          <div className="pointer-events-none absolute -top-20 -right-20 size-[22rem] rounded-full border border-(--gold)/15" aria-hidden="true" />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pt-14 pb-20 md:grid-cols-[1.15fr_1fr] md:pt-20 md:pb-24">
+            <div>
+              <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.3em] text-(--gold) uppercase">
+                <span className="h-px w-10 bg-(--gold)" aria-hidden="true" />
+                Advocacia desde 2009
+              </p>
+              <h1 className="mt-6 text-5xl leading-[1.02] tracking-tight sm:text-[4.25rem]" style={display}>
+                {office.tagline}
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{office.intro}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="#contato" onClick={scrollTo("contato")} className="rounded-full bg-(--gold) px-6 py-3.5 font-semibold text-(--accent) hover:brightness-110">
+                  Agendar uma consulta
+                </a>
+                <button type="button" onClick={() => setWhats(true)} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-semibold hover:bg-white/10">
+                  <WhatsAppIcon className="size-5" />
+                  Falar no WhatsApp
+                </button>
+              </div>
+              <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-white/70">
+                <li className="flex items-center gap-2"><ShieldCheck className="size-4 text-(--gold)" aria-hidden="true" />Inscritos na OAB/SP</li>
+                <li className="flex items-center gap-2"><Video className="size-4 text-(--gold)" aria-hidden="true" />Consulta presencial ou por vídeo</li>
+                <li className="flex items-center gap-2"><Clock className="size-4 text-(--gold)" aria-hidden="true" />Resposta em até 1 dia útil</li>
+              </ul>
+            </div>
+            <div className="relative mx-auto w-full max-w-md md:max-w-none">
+              <div className="absolute inset-0 translate-x-5 translate-y-5 border border-(--gold)/60" aria-hidden="true" />
+              <img src={img(office.hero)} alt="" className="relative aspect-[4/5] w-full object-cover" />
+              {office.about.highlights && (
+                <div className="absolute -bottom-8 -left-4 bg-white px-6 py-5 text-(--ink) shadow-2xl sm:-left-8">
+                  <p className="text-5xl leading-none text-(--accent)" style={display}>{office.about.highlights[1].value}</p>
+                  <p className="mt-1 text-sm text-(--ink)/65">{office.about.highlights[1].label}<br />desde {office.about.highlights[0].value}</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
       ) : (
-        <section className={legal ? "" : "bg-(--soft)"}>
+        <section className="bg-(--soft)">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[1.15fr_1fr] md:py-20">
             <div>
-              {legal && <div className="mb-6 h-px w-20 bg-(--gold)" aria-hidden="true" />}
-              <h1 className={`leading-[1.02] tracking-tight ${legal ? "text-5xl sm:text-7xl" : "text-4xl sm:text-6xl"}`} style={display}>
+              <h1 className="text-4xl leading-[1.02] tracking-tight sm:text-6xl" style={display}>
                 {office.tagline}
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-(--ink)/75">{office.intro}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#contato" onClick={scrollTo("contato")} className="rounded-full bg-(--accent) px-6 py-3.5 font-semibold text-(--accent-ink) hover:brightness-110">
-                  {legal ? "Agendar uma consulta" : "Falar com um contador"}
+                  Falar com um contador
                 </a>
                 <a href={`#${special?.id ?? "servicos"}`} onClick={scrollTo(special?.id ?? "servicos")} className="rounded-full border border-(--ink)/20 px-6 py-3.5 font-semibold hover:border-(--ink)">
                   {special ? `Ver ${special.label.toLowerCase()}` : `Ver ${office.servicesTitle.toLowerCase()}`}
                 </a>
               </div>
             </div>
-            <img src={img(office.hero)} alt="" className={`w-full object-cover ${legal ? "aspect-[4/5]" : "aspect-[4/3] rounded-3xl"}`} />
+            <img src={img(office.hero)} alt="" className="aspect-[4/3] w-full rounded-3xl object-cover" />
           </div>
         </section>
       )}
 
-      <section id="sobre" className="scroll-mt-20 py-20" aria-labelledby="sobre-t">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-2 md:items-center">
-          <img src={img(office.about.photo)} alt="" loading="lazy" className={`aspect-[4/3] w-full object-cover ${legal ? "" : "rounded-2xl"}`} />
+      <section id="sobre" className={`scroll-mt-20 ${legal ? "pt-28 pb-20" : "py-20"}`} aria-labelledby="sobre-t">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1fr_1.1fr] md:items-start">
+          <div className="md:sticky md:top-28">
+            <img src={img(office.about.photo)} alt="" loading="lazy" className={`aspect-[4/3] w-full object-cover ${legal ? "" : "rounded-2xl"}`} />
+            {office.about.values && (
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {office.about.values.map((value) => (
+                  <li key={value} className="flex items-start gap-2.5 text-[15px] font-medium">
+                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-(--gold)/15 text-(--gold)" aria-hidden="true">
+                      <Check className="size-3.5" />
+                    </span>
+                    {value}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
           <div>
+            {legal && <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-(--gold) uppercase">Quem somos</p>}
             <Heading office={office} id="sobre-t">{office.about.title}</Heading>
             {office.about.text.map((p) => (
-              <p key={p.slice(0, 20)} className={`mt-4 text-lg text-(--ink)/80 ${legal ? "leading-[1.75]" : "leading-relaxed"}`}>{p}</p>
+              <p key={p.slice(0, 20)} className={`mt-5 text-lg text-(--ink)/80 ${legal ? "leading-[1.8]" : "leading-relaxed"}`}>{p}</p>
             ))}
+            {office.about.highlights && (
+              <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-(--line) bg-(--line)">
+                {office.about.highlights.map((h) => (
+                  <div key={h.label} className="flex flex-col-reverse bg-white p-5">
+                    <dt className="mt-1 text-sm text-(--ink)/65">{h.label}</dt>
+                    <dd className="text-4xl leading-none text-(--accent)" style={display}>{h.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
         </div>
       </section>
@@ -337,45 +448,99 @@ export default function Institucional() {
 
       <section id="servicos" className={`scroll-mt-20 py-20 ${office.plans ? "" : "bg-(--soft)"}`} aria-labelledby="serv-t">
         <div className="mx-auto max-w-6xl px-5">
-          <Heading office={office} id="serv-t">{office.servicesTitle}</Heading>
-          <ul className="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-            {office.services.map((s) => (
-              <li key={s.title} className="border-t border-(--ink)/15 py-6">
-                <p className={`text-xl ${legal ? "" : "font-semibold"}`} style={legal ? display : undefined}>{s.title}</p>
-                <p className="mt-2 text-(--ink)/70">{s.text}</p>
-              </li>
-            ))}
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              {legal && <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-(--gold) uppercase">Como podemos ajudar</p>}
+              <Heading office={office} id="serv-t">{office.servicesTitle}</Heading>
+            </div>
+            {office.servicesIntro && <p className="max-w-md text-(--ink)/70">{office.servicesIntro}</p>}
+          </div>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {office.services.map((s, i) => {
+              const Icon = ICONS[s.icon ?? ""] ?? Check;
+              return (
+                <li key={s.title} className="group flex flex-col rounded-2xl border border-(--line) bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-(--gold) hover:shadow-[0_24px_50px_-28px_rgba(20,35,60,0.45)]">
+                  <div className="flex items-start justify-between">
+                    <span className={`grid size-12 place-items-center rounded-xl ${legal ? "bg-(--accent) text-(--gold)" : "bg-(--accent) text-(--accent-ink)"}`} aria-hidden="true">
+                      <Icon className="size-6" />
+                    </span>
+                    <span className="tabular text-3xl text-(--ink)/15 transition-colors group-hover:text-(--gold)" style={display} aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <p className={`mt-6 text-2xl ${legal ? "" : "font-semibold"}`} style={legal ? display : undefined}>{s.title}</p>
+                  <p className="mt-2 text-(--ink)/70">{s.text}</p>
+                  {s.items && (
+                    <ul className="mt-5 flex flex-wrap gap-2 border-t border-(--line) pt-5" aria-label={`Exemplos em ${s.title}`}>
+                      {s.items.map((item) => (
+                        <li key={item} className="rounded-full bg-(--soft) px-3 py-1.5 text-sm font-medium text-(--accent)">{item}</li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
 
       <section className="py-20" aria-labelledby="passos-t">
         <div className="mx-auto max-w-6xl px-5">
+          {legal && <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-(--gold) uppercase">Passo a passo</p>}
           <Heading office={office} id="passos-t">{office.stepsTitle}</Heading>
-          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Linha do tempo: vertical no celular, horizontal no computador */}
+          <ol className="relative mt-14 grid gap-10 lg:grid-cols-4 lg:gap-6">
+            <span
+              aria-hidden="true"
+              className="absolute top-3 bottom-3 left-[1.375rem] w-0.5 bg-[linear-gradient(var(--gold),color-mix(in_srgb,var(--gold)_15%,transparent))] lg:top-[1.3rem] lg:right-[12.5%] lg:bottom-auto lg:left-[12.5%] lg:h-0.5 lg:w-auto lg:bg-[linear-gradient(90deg,var(--gold),color-mix(in_srgb,var(--gold)_25%,transparent))]"
+            />
             {office.steps.map((step, i) => (
-              <li key={step.title}>
-                <span className="tabular text-sm font-semibold text-(--accent)">Passo {i + 1}</span>
-                <p className="mt-1 text-lg font-semibold">{step.title}</p>
-                <p className="mt-1 text-(--ink)/70">{step.text}</p>
+              <li key={step.title} className="relative grid grid-cols-[2.75rem_1fr] gap-5 lg:block lg:text-center">
+                <span className="relative z-10 grid size-11 place-items-center rounded-full border-2 border-(--gold) bg-white text-xl text-(--accent) shadow-[0_0_0_8px_white] lg:mx-auto" style={display}>
+                  {i + 1}
+                </span>
+                <div className="lg:mt-6">
+                  {step.when && <p className="inline-block rounded-full bg-(--soft) px-3 py-1 text-xs font-semibold tracking-wide text-(--accent) uppercase">{step.when}</p>}
+                  <p className="mt-2.5 text-xl font-semibold">{step.title}</p>
+                  <p className="mt-1.5 text-(--ink)/70 lg:mx-auto lg:max-w-[16rem]">{step.text}</p>
+                </div>
               </li>
             ))}
           </ol>
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-3 text-center">
+            <a href="#contato" onClick={scrollTo("contato")} className="rounded-full bg-(--accent) px-6 py-3.5 font-semibold text-(--accent-ink) hover:brightness-110">
+              Começar pelo passo 1
+            </a>
+            <button type="button" onClick={() => setWhats(true)} className="inline-flex items-center gap-2 rounded-full border border-(--ink)/20 px-6 py-3.5 font-semibold hover:border-(--ink)">
+              <WhatsAppIcon className="size-5 text-[#25d366]" />
+              Ou mande no WhatsApp
+            </button>
+          </div>
         </div>
       </section>
 
       <section id="equipe" className="scroll-mt-20 bg-(--soft) py-20" aria-labelledby="eq-t">
         <div className="mx-auto max-w-6xl px-5">
+          {legal && <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-(--gold) uppercase">Quem vai cuidar do seu caso</p>}
           <Heading office={office} id="eq-t">Equipe</Heading>
-          <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {office.team.map((person) => (
-              <li key={person.name}>
-                <span className={`grid size-16 place-items-center text-xl font-semibold ${legal ? "bg-(--accent) text-(--gold)" : "rounded-full bg-(--accent) text-(--accent-ink)"}`} aria-hidden="true">
-                  {initials(person.name)}
-                </span>
-                <p className="mt-4 text-lg font-semibold">{person.name}</p>
-                <p className="text-(--ink)/75">{person.role}</p>
-                <p className="mt-1 text-sm text-(--ink)/55">{person.bio}</p>
+              <li key={person.name} className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-(--line)">
+                {person.photo ? (
+                  <div className="relative aspect-[4/5] overflow-hidden">
+                    <img src={img(person.photo)} alt={`Foto de ${person.name}`} loading="lazy" className="size-full object-cover transition duration-700 group-hover:scale-105" />
+                    <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-(--accent)/50 to-transparent" aria-hidden="true" />
+                  </div>
+                ) : (
+                  <div className="grid aspect-[4/3] place-items-center bg-(--accent)" aria-hidden="true">
+                    <span className="text-4xl text-(--gold)" style={display}>{initials(person.name)}</span>
+                  </div>
+                )}
+                <div className="p-5">
+                  <p className="text-lg font-semibold">{person.name}</p>
+                  <p className="text-sm font-medium text-(--accent)">{person.role}</p>
+                  <p className="mt-2 text-sm text-(--ink)/60">{person.bio}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -383,14 +548,16 @@ export default function Institucional() {
       </section>
 
       <section className="py-20" aria-label="Depoimentos">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2">
+        <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-2">
           {office.testimonials.map((t) => (
-            <figure key={t.author}>
-              <blockquote className={`${legal ? "text-3xl leading-snug" : "text-2xl leading-snug"}`} style={legal ? display : { fontWeight: 500 }}>
-                “{t.quote}”
+            <figure key={t.author} className="rounded-2xl border border-(--line) p-8">
+              <Quote className="size-9 text-(--gold)" aria-hidden="true" />
+              <blockquote className={`mt-4 ${legal ? "text-[1.7rem] leading-snug" : "text-2xl leading-snug"}`} style={legal ? display : { fontWeight: 500 }}>
+                {t.quote}
               </blockquote>
-              <figcaption className="mt-4 text-(--ink)/70">
-                <strong className="text-(--ink)">{t.author}</strong>, {t.context}
+              <figcaption className="mt-5 flex items-center gap-3 text-(--ink)/70">
+                <span className="grid size-10 place-items-center rounded-full bg-(--soft) text-sm font-semibold text-(--accent)" aria-hidden="true">{initials(t.author)}</span>
+                <span><strong className="block text-(--ink)">{t.author}</strong>{t.context}</span>
               </figcaption>
             </figure>
           ))}
@@ -435,6 +602,19 @@ export default function Institucional() {
           <p>Site de demonstração. Empresa, pessoas e dados fictícios.</p>
         </div>
       </footer>
+
+      {/* Botão flutuante do WhatsApp: abre a prévia da mensagem */}
+      <button
+        type="button"
+        onClick={() => setWhats(true)}
+        className="group fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full bg-[#25d366] p-3 font-semibold text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.75)] transition hover:bg-[#1fbe5b] sm:right-6 sm:bottom-6 sm:pr-5"
+        aria-label="Conversar pelo WhatsApp"
+      >
+        <span className="absolute inset-0 animate-ping rounded-full bg-[#25d366] opacity-25 [animation-duration:2.4s]" aria-hidden="true" />
+        <WhatsAppIcon className="relative size-7" />
+        <span className="relative hidden sm:inline">Fale no WhatsApp</span>
+      </button>
+      {whats && <WhatsAppPreview open business={office.name} message={office.whatsapp} onClose={() => setWhats(false)} />}
     </div>
   );
 }

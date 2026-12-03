@@ -4,6 +4,7 @@ import { Menu, X, type LucideIcon } from "lucide-react";
 import "@fontsource-variable/figtree";
 import DemoBar from "../shared/DemoBar";
 import { useThemeColor } from "../shared/hooks";
+import { themeStyle, type ShellTheme } from "./theme";
 import { Avatar, Toaster, cx } from "./ui";
 
 export interface NavItem {
@@ -17,10 +18,13 @@ export interface NavItem {
 interface ShellProps {
   brand: string;
   brandShort: string;
-  /** cores do sistema */
-  accent: string;
-  accentStrong: string;
-  accentSoft: string;
+  /** ícone no lugar das iniciais da marca */
+  brandIcon?: ReactNode;
+  /** linha embaixo do nome ("Clínica odontológica") */
+  tagline?: string;
+  theme: ShellTheme;
+  /** desenho de fundo do menu lateral (folhas, brilho...) */
+  sidebarArt?: ReactNode;
   nav: NavItem[];
   user: { name: string; role: string };
   onReset: () => void;
@@ -28,29 +32,17 @@ interface ShellProps {
 }
 
 // Estrutura dos sistemas: menu lateral no computador, menu que abre
-// por cima no celular, e a faixa de demonstração no topo.
-export default function Shell({ brand, brandShort, accent, accentStrong, accentSoft, nav, user, onReset, children }: ShellProps) {
+// por cima no celular, e a faixa de demonstração no topo. As cores e
+// a fonte vêm do tema de cada sistema (ver theme.ts).
+export default function Shell({ brand, brandShort, brandIcon, tagline, theme, sidebarArt, nav, user, onReset, children }: ShellProps) {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  useThemeColor(accent);
+  useThemeColor(theme.sidebar.background.startsWith("#") ? theme.sidebar.background : theme.accent);
 
   useEffect(() => setOpen(false), [pathname]);
 
-  const style = {
-    "--accent": accent,
-    "--accent-strong": accentStrong,
-    "--accent-soft": accentSoft,
-    "--accent-ink": "#ffffff",
-    "--ink": "#1d2430",
-    "--muted": "#5b6574",
-    "--bg": "#f5f6f8",
-    "--line": "#e3e6eb",
-    "--focus": accent,
-    fontFamily: "'Figtree Variable', system-ui, sans-serif",
-  } as React.CSSProperties;
-
   const links = (
-    <nav aria-label="Menu do sistema" className="flex flex-col gap-0.5">
+    <nav aria-label="Menu do sistema" className="relative flex flex-col gap-1">
       {nav.map((item) => (
         <NavLink
           key={item.to}
@@ -58,15 +50,17 @@ export default function Shell({ brand, brandShort, accent, accentStrong, accentS
           end={item.end}
           className={({ isActive }) =>
             cx(
-              "flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium",
-              isActive ? "bg-(--accent-soft) text-(--accent-strong)" : "text-(--ink)/75 hover:bg-(--bg) hover:text-(--ink)",
+              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors",
+              isActive
+                ? "bg-(--side-active-bg) text-(--side-active-ink) shadow-sm"
+                : "text-(--side-ink)/80 hover:bg-(--side-hover) hover:text-(--side-ink)",
             )
           }
         >
           <item.icon className="size-5 shrink-0" aria-hidden="true" />
           <span className="flex-1">{item.label}</span>
           {!!item.badge && (
-            <span className="tabular rounded-full bg-(--accent) px-2 py-0.5 text-xs font-semibold text-white">{item.badge}</span>
+            <span className="tabular rounded-full bg-(--brand-bg) px-2 py-0.5 text-xs font-semibold text-(--brand-ink)">{item.badge}</span>
           )}
         </NavLink>
       ))}
@@ -74,44 +68,51 @@ export default function Shell({ brand, brandShort, accent, accentStrong, accentS
   );
 
   const brandBlock = (
-    <div className="flex items-center gap-3 px-2">
-      <span className="grid size-9 place-items-center rounded-lg bg-(--accent) text-sm font-bold text-white" aria-hidden="true">
-        {brandShort}
+    <div className="relative flex items-center gap-3 px-2">
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-(--brand-bg) text-sm font-bold text-(--brand-ink)" aria-hidden="true">
+        {brandIcon ?? brandShort}
       </span>
-      <span className="leading-tight font-bold">{brand}</span>
+      <span className="min-w-0 leading-tight">
+        <span className="block font-bold">{brand}</span>
+        {tagline && <span className="block text-xs text-(--side-muted)">{tagline}</span>}
+      </span>
     </div>
   );
 
   const userBlock = (
-    <div className="flex items-center gap-3 border-t border-(--line) px-2 pt-4">
+    <div className="relative flex items-center gap-3 border-t border-(--side-line) px-2 pt-4">
       <Avatar name={user.name} size="sm" />
       <div className="min-w-0 text-sm leading-tight">
         <p className="truncate font-semibold">{user.name}</p>
-        <p className="truncate text-(--muted)">{user.role}</p>
+        <p className="truncate text-(--side-muted)">{user.role}</p>
       </div>
     </div>
   );
 
   return (
-    <div style={style} className="min-h-dvh bg-(--bg) text-(--ink) print:bg-white">
+    <div style={themeStyle(theme)} className="min-h-dvh bg-(--bg) text-(--ink) print:bg-white">
       {/* Na impressão (ex.: OS para o cliente assinar) só o conteúdo aparece */}
       <div className="print:hidden">
         <DemoBar onReset={onReset} />
       </div>
 
       {/* Barra do celular */}
-      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-(--line) bg-white px-4 py-2.5 lg:hidden print:hidden">
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-(--side-line) px-4 py-2.5 text-(--side-ink) lg:hidden print:hidden" style={{ background: theme.sidebar.background }}>
         {brandBlock}
-        <button type="button" onClick={() => setOpen(true)} className="grid size-10 place-items-center rounded-lg hover:bg-(--bg)" aria-label="Abrir menu" aria-expanded={open}>
+        <button type="button" onClick={() => setOpen(true)} className="grid size-10 place-items-center rounded-lg hover:bg-(--side-hover)" aria-label="Abrir menu" aria-expanded={open}>
           <Menu className="size-5" aria-hidden="true" />
         </button>
       </div>
 
-      <div className="lg:grid lg:grid-cols-[16rem_1fr] print:block">
+      <div className="lg:grid lg:grid-cols-[16.5rem_1fr] print:block">
         {/* altura da tela menos a faixa de demonstração, para o usuário no pé não sumir */}
-        <aside className="sticky top-0 hidden h-[calc(100dvh-2.25rem)] flex-col gap-6 border-r border-(--line) bg-white px-3 py-5 lg:flex print:hidden">
+        <aside
+          className="sticky top-0 hidden h-[calc(100dvh-2.25rem)] flex-col gap-7 overflow-hidden border-r border-(--side-line) px-3 py-5 text-(--side-ink) lg:flex print:hidden"
+          style={{ background: theme.sidebar.background }}
+        >
+          {sidebarArt && <div className="pointer-events-none absolute inset-0" aria-hidden="true">{sidebarArt}</div>}
           {brandBlock}
-          <div className="flex-1 overflow-y-auto">{links}</div>
+          <div className="relative flex-1 overflow-y-auto">{links}</div>
           {userBlock}
         </aside>
 
@@ -121,14 +122,15 @@ export default function Shell({ brand, brandShort, accent, accentStrong, accentS
       {open && (
         <div className="fixed inset-0 z-[90] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="anim-fade absolute inset-0 bg-black/40" onClick={() => setOpen(false)} aria-hidden="true" />
-          <div className="anim-slide-left absolute inset-y-0 right-0 flex w-72 max-w-[85vw] flex-col gap-6 bg-white px-3 py-4">
-            <div className="flex items-center justify-between">
+          <div className="anim-slide-left absolute inset-y-0 right-0 flex w-72 max-w-[85vw] flex-col gap-6 overflow-hidden px-3 py-4 text-(--side-ink)" style={{ background: theme.sidebar.background }}>
+            {sidebarArt && <div className="pointer-events-none absolute inset-0" aria-hidden="true">{sidebarArt}</div>}
+            <div className="relative flex items-center justify-between">
               {brandBlock}
-              <button type="button" onClick={() => setOpen(false)} className="grid size-10 place-items-center rounded-lg hover:bg-(--bg)" aria-label="Fechar menu" autoFocus>
+              <button type="button" onClick={() => setOpen(false)} className="grid size-10 place-items-center rounded-lg hover:bg-(--side-hover)" aria-label="Fechar menu" autoFocus>
                 <X className="size-5" aria-hidden="true" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto">{links}</div>
+            <div className="relative flex-1 overflow-y-auto">{links}</div>
             {userBlock}
           </div>
         </div>

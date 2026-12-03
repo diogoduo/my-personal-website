@@ -44,6 +44,8 @@ estático na pasta de cima, por exemplo `py -m http.server 8000` e
 
 - Fotos de domínio público (CC0), achadas pela Openverse. Autor e origem
   de cada uma em `public/img/creditos.json`.
-- Os pratos em 3D (`public/modelos/*.glb`) são gerados por
-  `node scripts/modelos-3d.mjs`, em tamanho real, para a realidade
-  aumentada.
+- Os pratos em 3D (`public/modelos/*.glb`) são comida de verdade
+  escaneada por fotogrametria: modelos do Sketchfab (CC BY 4.0, autor de
+  cada um no `src/cardapio-ar/data.ts` e na página) e do Poly Haven (CC0).
+  Foram reduzidos (triângulos e texturas de até 1024 px) e postos em
+  tamanho real, em metros, para a realidade aumentada.

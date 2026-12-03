@@ -112,11 +112,11 @@
     "link": "https://www.rawpixel.com/image/6030182/photo-image-public-domain-hand-wooden"
   },
   "obra/vergalhao.webp": {
-    "title": "Reinforcing Steel for Stem Wall at South Abutment (September 12, 2016)",
-    "creator": "MassDOT",
-    "license": "pdm",
-    "source": "flickr",
-    "link": "https://www.flickr.com/photos/42009447@N05/29075882214"
+    "title": null,
+    "creator": null,
+    "license": "cc0",
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/5944672/free-public-domain-cc0-photo"
   },
   "obra/tubos.webp": {
     "title": "DIY Light Tent",
@@ -273,18 +273,18 @@
     "link": "https://www.rawpixel.com/image/6016876/photo-image-public-domain-house-window"
   },
   "obra/cimento.webp": {
-    "title": "Sand Texture",
-    "creator": "shuddabrudda",
-    "license": "pdm",
-    "source": "flickr",
-    "link": "https://www.flickr.com/photos/137660437@N05/49268677518"
+    "title": "Construction Paving",
+    "creator": "Leeroy",
+    "license": "cc0",
+    "source": "stocksnap",
+    "link": "https://stocksnap.io/photo/construction-paving-94708213BA"
   },
   "obra/areia.webp": {
-    "title": "sand texture 3",
-    "creator": "lisafree54",
+    "title": "Sand close up",
+    "creator": null,
     "license": "cc0",
-    "source": "flickr",
-    "link": "https://www.flickr.com/photos/136594255@N06/29052341392"
+    "source": "rawpixel",
+    "link": "https://www.rawpixel.com/image/5922049/sand-close-up-free-public-domain-cc0-photo"
   },
   "obra/piso.webp": {
     "title": "Fotolia_46003555_Subscription_XXL",
@@ -294,11 +294,11 @@
     "link": "https://www.flickr.com/photos/96511847@N04/10798245064"
   },
   "obra/capa.webp": {
-    "title": "2007.08 - 'View over the metro construction site' with the rolling crane overhead; location on the North side of the city, opposite Central Station, on the other side of the water IJ; Dutch city photo + geotag, Fons Heijnsbroek, The Netherlands",
-    "creator": "Amsterdam free photos & pictures of the Dutch city",
+    "title": "Construction Builder",
+    "creator": "Michal Jarmoluk",
     "license": "cc0",
-    "source": "flickr",
-    "link": "https://www.flickr.com/photos/104736837@N03/10572479975"
+    "source": "stocksnap",
+    "link": "https://stocksnap.io/photo/construction-builder-A5Q1BUP3OF"
   },
   "moveis/closet.webp": {
     "title": "Elegant bright walk-in closet",
@@ -502,5 +502,40 @@
     "license": "cc0",
     "source": "rawpixel",
     "link": "https://www.rawpixel.com/image/5924425/photo-image-public-domain-kitchen-living-room"
+  },
+  "adv/equipe-helena.webp": {
+    "title": "Woman Business",
+    "creator": "Kristin Hardwick",
+    "license": "cc0",
+    "source": "stocksnap",
+    "link": "https://stocksnap.io/photo/woman-business-LERRJPTMHP"
+  },
+  "adv/equipe-ricardo.webp": {
+    "title": "Business Man",
+    "creator": "Direct Media",
+    "license": "cc0",
+    "source": "stocksnap",
+    "link": "https://stocksnap.io/photo/business-man-TMNVZBMWEN"
+  },
+  "adv/equipe-juliana.webp": {
+    "title": "Business Woman",
+    "creator": "Direct Media",
+    "license": "cc0",
+    "source": "stocksnap",
+    "link": "https://stocksnap.io/photo/business-woman-FPQIEQBMPA"
+  },
+  "adv/equipe-paulo.webp": {
+    "title": "Black Portrait",
+    "creator": "Kristin Hardwick",
+    "license": "cc0",
+    "source": "stocksnap",
+    "link": "https://stocksnap.io/photo/black-portrait-T8VNJRQH7F"
+  },
+  "vet/capa.webp": {
+    "title": "Dog Cat",
+    "creator": "Krista Mangulsone",
+    "license": "cc0",
+    "source": "stocksnap",
+    "link": "https://stocksnap.io/photo/dog-cat-YNI4E0XAAS"
   }
 }

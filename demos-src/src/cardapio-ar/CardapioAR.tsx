@@ -156,8 +156,8 @@ function Menu() {
               Veja o lanche na sua mesa antes de pedir.
             </h1>
             <p className="mt-5 max-w-md text-lg text-(--char)/80">
-              Toque em um prato, gire com o dedo e coloque em cima da mesa pela câmera do celular,
-              no tamanho de verdade.
+              Comida de verdade, escaneada em 3D. Toque em um prato, gire com o dedo e coloque em
+              cima da mesa pela câmera do celular, no tamanho de verdade.
             </p>
             <Link
               to={hero.id}
@@ -289,7 +289,7 @@ function DishPage() {
             }
           />
           <p className="pointer-events-none absolute top-4 left-4 rounded-full bg-white/80 px-3 py-1 text-sm font-medium">
-            Arraste para girar
+            Arraste para girar em volta do prato
           </p>
         </div>
 
@@ -298,6 +298,11 @@ function DishPage() {
           <p className="tabular mt-3 text-3xl font-extrabold text-(--ketchup)">{money(dish.price)}</p>
           <p className="mt-4 text-lg text-(--char)/80">{dish.description}</p>
           <p className="mt-2 text-sm text-(--char)/60">Tamanho real: {dish.size}</p>
+          <p className="mt-1 text-xs text-(--char)/50">
+            Modelo 3D escaneado por{" "}
+            <a href={dish.credit.source} target="_blank" rel="noopener" className="underline hover:text-(--char)">{dish.credit.author}</a>
+            , licença {dish.credit.license}.
+          </p>
 
           <h2 className="mt-6 font-bold">Vai no prato</h2>
           <ul className="mt-2 flex flex-wrap gap-2">
@@ -372,7 +377,17 @@ export default function CardapioAR() {
       </Routes>
 
       <footer className="border-t border-(--line) px-5 py-8 text-center text-sm text-(--char)/60">
-        {brasa.name}, {brasa.address}. {brasa.hours}.
+        <p>{brasa.name}, {brasa.address}. {brasa.hours}.</p>
+        <p className="mx-auto mt-3 max-w-3xl text-xs text-(--char)/50">
+          Modelos 3D:{" "}
+          {arDishes.map((dish, i) => (
+            <span key={dish.id}>
+              {i > 0 && ", "}
+              {dish.name} por <a href={dish.credit.source} target="_blank" rel="noopener" className="underline hover:text-(--char)">{dish.credit.author}</a> ({dish.credit.license})
+            </span>
+          ))}
+          .
+        </p>
       </footer>
 
       {count > 0 && (

@@ -90,6 +90,54 @@
   animation: demo-slide-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Oficina mecânica (tema de corrida): agulha do velocímetro sobe do zero */
+@keyframes race-needle {
+  from {
+    transform: rotate(150deg);
+  }
+}
+
+.race-needle {
+  animation: race-needle 1.1s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+}
+
+/* Tema escuro da oficina: controles nativos escuros e, na impressão
+   da OS, volta para papel branco com texto preto */
+.theme-race {
+  color-scheme: dark;
+}
+
+/* Títulos das páginas da oficina no mesmo estilo do painel */
+.theme-race main h1:not([data-hero]) {
+  font-family: "Barlow Condensed", system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.theme-race main section > div > h2 {
+  font-family: "Barlow Condensed", system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 1.15rem;
+}
+
+@media print {
+  .theme-race {
+    color-scheme: light;
+    --bg: #ffffff !important;
+    --card: #ffffff !important;
+    --ink: #111111 !important;
+    --muted: #555555 !important;
+    --line: #dddddd !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
