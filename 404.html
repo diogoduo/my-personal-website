@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#020817">
+
+    <title>Página não encontrada | Diogo Duo</title>
+
+    <link rel="icon"
+          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128187;</text></svg>">
+
+    <!-- Caminhos completos: o GitHub Pages mostra esta página em qualquer endereço
+         que não existe, inclusive dentro de pastas -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
+    <link rel="stylesheet" href="/my-personal-website/style.css">
+
+    <style>
+        .not-found {
+            min-height: 100vh;
+            display: grid;
+            place-content: center;
+            justify-items: center;
+            gap: 18px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .not-found-code {
+            font-size: clamp(5rem, 20vw, 9rem);
+            font-weight: 800;
+            line-height: 1;
+            color: var(--blue-light);
+        }
+
+        .not-found p:not(.not-found-code) {
+            max-width: 42ch;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="not-found">
+
+        <p class="not-found-code">404</p>
+
+        <h1 id="titulo">Página não encontrada</h1>
+
+        <p id="texto">O endereço pode ter mudado ou sido digitado errado.</p>
+
+        <a class="button primary" id="voltar" href="/my-personal-website/">Voltar para o portfólio</a>
+
+    </main>
+
+    <script>
+        // Mesma regra do i18n.js: o idioma escolhido no portfólio ou, sem escolha, o do navegador
+        let idioma = null;
+        try { idioma = localStorage.getItem("idioma"); } catch { /* sem acesso ao armazenamento */ }
+        if (idioma !== "pt" && idioma !== "en") {
+            idioma = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+        }
+
+        if (idioma === "en") {
+            document.documentElement.lang = "en";
+            document.title = "Page not found | Diogo Duo";
+            document.getElementById("titulo").textContent = "Page not found";
+            document.getElementById("texto").textContent = "The address may have changed or been mistyped.";
+            document.getElementById("voltar").textContent = "Back to the portfolio";
+        }
+    </script>
+
+</body>
+
+</html>
